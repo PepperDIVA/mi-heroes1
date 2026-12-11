@@ -408,9 +408,36 @@ def parse_hero_detail(slug: str) -> tuple[dict, list[tuple[str, Path]]]:
     }, skill_downloads
 
 
+def fetch_release_dates() -> dict[str, dict]:
+    try:
+        b = fetch_text(f"{DB_ORIGIN}/banners/")
+        m = re.search(r'<script[^>]*>(\[\{"id":.*?\])</script>', b, re.S)
+        if not m:
+            return {}
+        arr = json.loads(m.group(1))
+    except Exception:
+        return {}
+
+    slug_alias = {"jiutian-xuannv": "xuannv"}
+    releases: dict[str, dict] = {}
+    for item in arr:
+        if item.get("kind") == "new" and item.get("heroSiteId"):
+            slug = slug_alias.get(item["heroSiteId"].lower(), item["heroSiteId"].lower())
+            start = (item.get("start") or "").strip()
+            if not start or start.upper() == "TBA":
+                start = ""
+            order = item.get("order") or 0
+            if slug == "xuannv" and order == 0:
+                order = 16
+            if slug not in releases or (order and (not releases[slug]["releaseOrder"] or order < releases[slug]["releaseOrder"])):
+                releases[slug] = {"releaseDate": start, "releaseOrder": order}
+    return releases
+
+
 def seed_featured_guides(heroes: list[dict]) -> None:
     """Populate full Russian guide text for Mazu and Yaoji so Admin edits start pre-filled."""
     for h in heroes:
+        h["gameCardArt"] = f"assets/cards/{h['slug']}.webp"
         if h["slug"] == "mazu":
             h["hasGuide"] = True
             h["guideUrl"] = "mazu/"
@@ -557,7 +584,12 @@ def main() -> None:
     if failed_assets:
         print("   Failed assets:", failed_assets[:10])
 
-    print("4. Seeding featured guides & writing heroes.json ...")
+    print("4. Fetching banner release dates & seeding featured guides ...")
+    releases = fetch_release_dates()
+    for hero in heroes:
+        info = releases.get(hero["slug"], {})
+        hero["releaseDate"] = info.get("releaseDate", "")
+        hero["releaseOrder"] = info.get("releaseOrder", 0)
     seed_featured_guides(heroes)
 
     out_json = DATA_DIR / "heroes.json"

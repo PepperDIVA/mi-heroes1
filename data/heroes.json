@@ -184,7 +184,10 @@
     "guideUrl": "hero.html?id=venus",
     "cardArt": "assets/cards/venus.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Трефы • Танк (Стойкость). Ульта: «Sanctuary of Beauty»."
+    "teaser": "Трефы • Танк (Стойкость). Ульта: «Sanctuary of Beauty».",
+    "releaseDate": "2026-12-11",
+    "releaseOrder": 31,
+    "gameCardArt": "assets/cards/venus.webp"
   },
   {
     "slug": "amunra",
@@ -389,7 +392,10 @@
     "guideUrl": "hero.html?id=amunra",
     "cardArt": "assets/cards/amunra.webp",
     "tierBadge": "Тир B",
-    "teaser": "Звёздный • Воин (Магия). Ульта: «Aten's Radiance»."
+    "teaser": "Звёздный • Воин (Магия). Ульта: «Aten's Radiance».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/amunra.webp"
   },
   {
     "slug": "ananke",
@@ -576,7 +582,10 @@
     "guideUrl": "hero.html?id=ananke",
     "cardArt": "assets/cards/ananke.webp",
     "tierBadge": "Тир D",
-    "teaser": "Буби • Ассасин (Ловкость). Ульта: «Destined Demise»."
+    "teaser": "Буби • Ассасин (Ловкость). Ульта: «Destined Demise».",
+    "releaseDate": "2026-11-13",
+    "releaseOrder": 29,
+    "gameCardArt": "assets/cards/ananke.webp"
   },
   {
     "slug": "anubis",
@@ -783,7 +792,10 @@
     "guideUrl": "hero.html?id=anubis",
     "cardArt": "assets/cards/anubis.webp",
     "tierBadge": "Тир B",
-    "teaser": "Трефы • Ассасин (Ловкость). Ульта: «Featherfall Judgment»."
+    "teaser": "Трефы • Ассасин (Ловкость). Ульта: «Featherfall Judgment».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/anubis.webp"
   },
   {
     "slug": "aquarius",
@@ -924,7 +936,10 @@
     "guideUrl": "hero.html?id=aquarius",
     "cardArt": "assets/cards/aquarius.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Пики • Танк (Стойкость). Ульта: «Stream's Wisdom»."
+    "teaser": "Пики • Танк (Стойкость). Ульта: «Stream's Wisdom».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/aquarius.webp"
   },
   {
     "slug": "ares",
@@ -1136,7 +1151,10 @@
     "guideUrl": "hero.html?id=ares",
     "cardArt": "assets/cards/ares.webp",
     "tierBadge": "Тир C",
-    "teaser": "Буби • Танк (Стойкость). Ульта: «Battlefield Storm»."
+    "teaser": "Буби • Танк (Стойкость). Ульта: «Battlefield Storm».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/ares.webp"
   },
   {
     "slug": "aries",
@@ -1285,7 +1303,10 @@
     "guideUrl": "hero.html?id=aries",
     "cardArt": "assets/cards/aries.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Буби • Воин (Стойкость). Ульта: «Tenacious Bloodline»."
+    "teaser": "Буби • Воин (Стойкость). Ульта: «Tenacious Bloodline».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/aries.webp"
   },
   {
     "slug": "artemis",
@@ -1482,7 +1503,10 @@
     "guideUrl": "hero.html?id=artemis",
     "cardArt": "assets/cards/artemis.webp",
     "tierBadge": "Тир D",
-    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Gale-Force Shot»."
+    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Gale-Force Shot».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/artemis.webp"
   },
   {
     "slug": "athena",
@@ -1698,7 +1722,10 @@
     "guideUrl": "hero.html?id=athena",
     "cardArt": "assets/cards/athena.webp",
     "tierBadge": "Тир B",
-    "teaser": "Буби • Саппорт (Стойкость). Ульта: «Эгида сияния»."
+    "teaser": "Буби • Саппорт (Стойкость). Ульта: «Эгида сияния».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/athena.webp"
   },
   {
     "slug": "audhumla",
@@ -1885,7 +1912,10 @@
     "guideUrl": "hero.html?id=audhumla",
     "cardArt": "assets/cards/audhumla.webp",
     "tierBadge": "Тир D",
-    "teaser": "Буби • Стрелок (Ловкость). Ульта: «Последняя клятва»."
+    "teaser": "Буби • Стрелок (Ловкость). Ульта: «Последняя клятва».",
+    "releaseDate": "2026-08-05",
+    "releaseOrder": 20,
+    "gameCardArt": "assets/cards/audhumla.webp"
   },
   {
     "slug": "bastet",
@@ -2082,7 +2112,10 @@
     "guideUrl": "hero.html?id=bastet",
     "cardArt": "assets/cards/bastet.webp",
     "tierBadge": "Тир A",
-    "teaser": "Буби • Ассасин (Ловкость). Ульта: «Nile Dance»."
+    "teaser": "Буби • Ассасин (Ловкость). Ульта: «Nile Dance».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/bastet.webp"
   },
   {
     "slug": "caishen",
@@ -2292,7 +2325,10 @@
     "guideUrl": "hero.html?id=caishen",
     "cardArt": "assets/cards/caishen.webp",
     "tierBadge": "Тир S",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Golden Rejuvenation»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Golden Rejuvenation».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/caishen.webp"
   },
   {
     "slug": "cancer",
@@ -2498,7 +2534,10 @@
     "guideUrl": "hero.html?id=cancer",
     "cardArt": "assets/cards/cancer.webp",
     "tierBadge": "Тир A",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Cancer's Dance»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Cancer's Dance».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/cancer.webp"
   },
   {
     "slug": "canopicjar",
@@ -2603,7 +2642,10 @@
     "guideUrl": "hero.html?id=canopicjar",
     "cardArt": "assets/cards/canopicjar.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Буби • Воин (Ловкость). Ульта: «Head to Head»."
+    "teaser": "Буби • Воин (Ловкость). Ульта: «Head to Head».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/canopicjar.webp"
   },
   {
     "slug": "capricorn",
@@ -2779,7 +2821,10 @@
     "guideUrl": "hero.html?id=capricorn",
     "cardArt": "assets/cards/capricorn.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Трефы • Ассасин (Магия). Ульта: «Swarpblaster»."
+    "teaser": "Трефы • Ассасин (Магия). Ульта: «Swarpblaster».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/capricorn.webp"
   },
   {
     "slug": "chaos",
@@ -2971,7 +3016,10 @@
     "guideUrl": "hero.html?id=chaos",
     "cardArt": "assets/cards/chaos.webp",
     "tierBadge": "Тир A",
-    "teaser": "Звёздный • Маг (Магия). Ульта: «Universal Ruin»."
+    "teaser": "Звёздный • Маг (Магия). Ульта: «Universal Ruin».",
+    "releaseDate": "2026-11-30",
+    "releaseOrder": 30,
+    "gameCardArt": "assets/cards/chaos.webp"
   },
   {
     "slug": "charon",
@@ -3158,7 +3206,10 @@
     "guideUrl": "hero.html?id=charon",
     "cardArt": "assets/cards/charon.webp",
     "tierBadge": "Тир B",
-    "teaser": "Черви • Стрелок (Магия). Ульта: «Поток фонарного огня»."
+    "teaser": "Черви • Стрелок (Магия). Ульта: «Поток фонарного огня».",
+    "releaseDate": "2026-10-28",
+    "releaseOrder": 27,
+    "gameCardArt": "assets/cards/charon.webp"
   },
   {
     "slug": "cronus",
@@ -3368,7 +3419,10 @@
     "guideUrl": "hero.html?id=cronus",
     "cardArt": "assets/cards/cronus.webp",
     "tierBadge": "Тир S",
-    "teaser": "Звёздный • Саппорт (Магия). Ульта: «Temporal Vortex»."
+    "teaser": "Звёздный • Саппорт (Магия). Ульта: «Temporal Vortex».",
+    "releaseDate": "2026-04-05",
+    "releaseOrder": 8,
+    "gameCardArt": "assets/cards/cronus.webp"
   },
   {
     "slug": "demeter",
@@ -3576,7 +3630,10 @@
     "guideUrl": "hero.html?id=demeter",
     "cardArt": "assets/cards/demeter.webp",
     "tierBadge": "Тир C",
-    "teaser": "Трефы • Танк (Стойкость). Ульта: «The Earth’s Vigor»."
+    "teaser": "Трефы • Танк (Стойкость). Ульта: «The Earth’s Vigor».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/demeter.webp"
   },
   {
     "slug": "diana",
@@ -3779,7 +3836,10 @@
     "guideUrl": "hero.html?id=diana",
     "cardArt": "assets/cards/diana.webp",
     "tierBadge": "Тир B",
-    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Lunar Illumination»."
+    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Lunar Illumination».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/diana.webp"
   },
   {
     "slug": "dionysus",
@@ -3993,7 +4053,10 @@
     "guideUrl": "hero.html?id=dionysus",
     "cardArt": "assets/cards/dionysus.webp",
     "tierBadge": "Тир B",
-    "teaser": "Звёздный • Саппорт (Магия). Ульта: «Toast of the Gods»."
+    "teaser": "Звёздный • Саппорт (Магия). Ульта: «Toast of the Gods».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/dionysus.webp"
   },
   {
     "slug": "eris",
@@ -4190,7 +4253,10 @@
     "guideUrl": "hero.html?id=eris",
     "cardArt": "assets/cards/eris.webp",
     "tierBadge": "Тир B",
-    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Puppet's Advent»."
+    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Puppet's Advent».",
+    "releaseDate": "2026-06-03",
+    "releaseOrder": 14,
+    "gameCardArt": "assets/cards/eris.webp"
   },
   {
     "slug": "fengyi",
@@ -4387,7 +4453,10 @@
     "guideUrl": "hero.html?id=fengyi",
     "cardArt": "assets/cards/fengyi.webp",
     "tierBadge": "Тир C",
-    "teaser": "Трефы • Маг (Магия). Ульта: «Great Rising Gale»."
+    "teaser": "Трефы • Маг (Магия). Ульта: «Great Rising Gale».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/fengyi.webp"
   },
   {
     "slug": "freya",
@@ -4595,7 +4664,10 @@
     "guideUrl": "hero.html?id=freya",
     "cardArt": "assets/cards/freya.webp",
     "tierBadge": "Тир C",
-    "teaser": "Трефы • Саппорт (Магия). Ульта: «Splendor of Love»."
+    "teaser": "Трефы • Саппорт (Магия). Ульта: «Splendor of Love».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/freya.webp"
   },
   {
     "slug": "gaiya",
@@ -4782,7 +4854,10 @@
     "guideUrl": "hero.html?id=gaiya",
     "cardArt": "assets/cards/gaiya.webp",
     "tierBadge": "Тир A",
-    "teaser": "Звёздный • Танк (Стойкость). Ульта: «Возрождение природы»."
+    "teaser": "Звёздный • Танк (Стойкость). Ульта: «Возрождение природы».",
+    "releaseDate": "2026-09-28",
+    "releaseOrder": 24,
+    "gameCardArt": "assets/cards/gaiya.webp"
   },
   {
     "slug": "geb",
@@ -4992,7 +5067,10 @@
     "guideUrl": "hero.html?id=geb",
     "cardArt": "assets/cards/geb.webp",
     "tierBadge": "Тир C",
-    "teaser": "Буби • Танк (Стойкость). Ульта: «Unstoppable»."
+    "teaser": "Буби • Танк (Стойкость). Ульта: «Unstoppable».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/geb.webp"
   },
   {
     "slug": "gemini",
@@ -5147,7 +5225,10 @@
     "guideUrl": "hero.html?id=gemini",
     "cardArt": "assets/cards/gemini.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Трефы • Танк (Ловкость). Ульта: «Soothe»."
+    "teaser": "Трефы • Танк (Ловкость). Ульта: «Soothe».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/gemini.webp"
   },
   {
     "slug": "hades",
@@ -5348,7 +5429,10 @@
     "guideUrl": "hero.html?id=hades",
     "cardArt": "assets/cards/hades.webp",
     "tierBadge": "Тир S",
-    "teaser": "Звёздный • Воин (Ловкость). Ульта: «Неистовство Подземного мира»."
+    "teaser": "Звёздный • Воин (Ловкость). Ульта: «Неистовство Подземного мира».",
+    "releaseDate": "2026-07-27",
+    "releaseOrder": 19,
+    "gameCardArt": "assets/cards/hades.webp"
   },
   {
     "slug": "hebo",
@@ -5535,7 +5619,10 @@
     "guideUrl": "hero.html?id=hebo",
     "cardArt": "assets/cards/hebo.webp",
     "tierBadge": "Тир C",
-    "teaser": "Пики • Воин (Стойкость). Ульта: «Зона прилива солнечного удара»."
+    "teaser": "Пики • Воин (Стойкость). Ульта: «Зона прилива солнечного удара».",
+    "releaseDate": "2026-09-02",
+    "releaseOrder": 22,
+    "gameCardArt": "assets/cards/hebo.webp"
   },
   {
     "slug": "hecate",
@@ -5738,7 +5825,10 @@
     "guideUrl": "hero.html?id=hecate",
     "cardArt": "assets/cards/hecate.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Маг (Магия). Ульта: «Тёмная половина мира»."
+    "teaser": "Пики • Маг (Магия). Ульта: «Тёмная половина мира».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/hecate.webp"
   },
   {
     "slug": "hela",
@@ -5939,7 +6029,10 @@
     "guideUrl": "hero.html?id=hela",
     "cardArt": "assets/cards/hela.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Саппорт (Магия). Ульта: «Decay of All»."
+    "teaser": "Пики • Саппорт (Магия). Ульта: «Decay of All».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/hela.webp"
   },
   {
     "slug": "hephaestus",
@@ -6163,7 +6256,10 @@
     "guideUrl": "hero.html?id=hephaestus",
     "cardArt": "assets/cards/hephaestus.webp",
     "tierBadge": "Тир A",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Mech Domain»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Mech Domain».",
+    "releaseDate": "2026-05-06",
+    "releaseOrder": 11,
+    "gameCardArt": "assets/cards/hephaestus.webp"
   },
   {
     "slug": "heket",
@@ -6355,7 +6451,10 @@
     "guideUrl": "hero.html?id=heket",
     "cardArt": "assets/cards/heket.webp",
     "tierBadge": "Тир B",
-    "teaser": "Трефы • Саппорт (Магия). Ульта: «Руины бесчисленных мор»."
+    "teaser": "Трефы • Саппорт (Магия). Ульта: «Руины бесчисленных мор».",
+    "releaseDate": "2026-08-19",
+    "releaseOrder": 21,
+    "gameCardArt": "assets/cards/heket.webp"
   },
   {
     "slug": "hera",
@@ -6562,7 +6661,10 @@
     "guideUrl": "hero.html?id=hera",
     "cardArt": "assets/cards/hera.webp",
     "tierBadge": "Тир B",
-    "teaser": "Звёздный • Саппорт (Магия). Ульта: «Dominance Spree»."
+    "teaser": "Звёздный • Саппорт (Магия). Ульта: «Dominance Spree».",
+    "releaseDate": "2026-05-25",
+    "releaseOrder": 13,
+    "gameCardArt": "assets/cards/hera.webp"
   },
   {
     "slug": "heracles",
@@ -6767,7 +6869,10 @@
     "guideUrl": "hero.html?id=heracles",
     "cardArt": "assets/cards/heracles.webp",
     "tierBadge": "Тир S",
-    "teaser": "Буби • Воин (Стойкость). Ульта: «Израненная ярость»."
+    "teaser": "Буби • Воин (Стойкость). Ульта: «Израненная ярость».",
+    "releaseDate": "2026-02-18",
+    "releaseOrder": 4,
+    "gameCardArt": "assets/cards/heracles.webp"
   },
   {
     "slug": "hladgunnr",
@@ -6976,7 +7081,10 @@
     "guideUrl": "hero.html?id=hladgunnr",
     "cardArt": "assets/cards/hladgunnr.webp",
     "tierBadge": "Тир B",
-    "teaser": "Черви • Воин (Стойкость). Ульта: «Luminous Feather Lunge»."
+    "teaser": "Черви • Воин (Стойкость). Ульта: «Luminous Feather Lunge».",
+    "releaseDate": "2026-01-21",
+    "releaseOrder": 1,
+    "gameCardArt": "assets/cards/hladgunnr.webp"
   },
   {
     "slug": "horus",
@@ -7181,7 +7289,10 @@
     "guideUrl": "hero.html?id=horus",
     "cardArt": "assets/cards/horus.webp",
     "tierBadge": "Тир D",
-    "teaser": "Буби • Ассасин (Магия). Ульта: «Eye for an Eye»."
+    "teaser": "Буби • Ассасин (Магия). Ульта: «Eye for an Eye».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/horus.webp"
   },
   {
     "slug": "idunn",
@@ -7391,7 +7502,10 @@
     "guideUrl": "hero.html?id=idunn",
     "cardArt": "assets/cards/idunn.webp",
     "tierBadge": "Тир A",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Everguard Oath»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Everguard Oath».",
+    "releaseDate": "2026-07-22",
+    "releaseOrder": 18,
+    "gameCardArt": "assets/cards/idunn.webp"
   },
   {
     "slug": "iris",
@@ -7595,7 +7709,10 @@
     "guideUrl": "hero.html?id=iris",
     "cardArt": "assets/cards/iris.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Саппорт (Магия). Ульта: «Full Bloom»."
+    "teaser": "Пики • Саппорт (Магия). Ульта: «Full Bloom».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/iris.webp"
   },
   {
     "slug": "isis",
@@ -7790,7 +7907,10 @@
     "guideUrl": "hero.html?id=isis",
     "cardArt": "assets/cards/isis.webp",
     "tierBadge": "Тир B",
-    "teaser": "Черви • Стрелок (Ловкость). Ульта: «Всеведущая стрела»."
+    "teaser": "Черви • Стрелок (Ловкость). Ульта: «Всеведущая стрела».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/isis.webp"
   },
   {
     "slug": "jinchan",
@@ -7895,7 +8015,10 @@
     "guideUrl": "hero.html?id=jinchan",
     "cardArt": "assets/cards/jinchan.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Profit Sharing»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Profit Sharing».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/jinchan.webp"
   },
   {
     "slug": "jingwei",
@@ -8090,7 +8213,10 @@
     "guideUrl": "hero.html?id=jingwei",
     "cardArt": "assets/cards/jingwei.webp",
     "tierBadge": "Тир B",
-    "teaser": "Черви • Ассасин (Магия). Ульта: «Howling Hurricane»."
+    "teaser": "Черви • Ассасин (Магия). Ульта: «Howling Hurricane».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/jingwei.webp"
   },
   {
     "slug": "jormungandr",
@@ -8293,7 +8419,10 @@
     "guideUrl": "hero.html?id=jormungandr",
     "cardArt": "assets/cards/jormungandr.webp",
     "tierBadge": "Тир C",
-    "teaser": "Трефы • Воин (Стойкость). Ульта: «Venom Spray»."
+    "teaser": "Трефы • Воин (Стойкость). Ульта: «Venom Spray».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/jormungandr.webp"
   },
   {
     "slug": "khepri",
@@ -8505,7 +8634,10 @@
     "guideUrl": "hero.html?id=khepri",
     "cardArt": "assets/cards/khepri.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Саппорт (Стойкость). Ульта: «Scarab Go»."
+    "teaser": "Пики • Саппорт (Стойкость). Ульта: «Scarab Go».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/khepri.webp"
   },
   {
     "slug": "kraken",
@@ -8612,7 +8744,10 @@
     "guideUrl": "hero.html?id=kraken",
     "cardArt": "assets/cards/kraken.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Пики • Воин (Стойкость). Ульта: «Abyssal Ink»."
+    "teaser": "Пики • Воин (Стойкость). Ульта: «Abyssal Ink».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/kraken.webp"
   },
   {
     "slug": "leo",
@@ -8765,7 +8900,10 @@
     "guideUrl": "hero.html?id=leo",
     "cardArt": "assets/cards/leo.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Буби • Воин (Стойкость). Ульта: «Gash Claw»."
+    "teaser": "Буби • Воин (Стойкость). Ульта: «Gash Claw».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/leo.webp"
   },
   {
     "slug": "libra",
@@ -8914,7 +9052,10 @@
     "guideUrl": "hero.html?id=libra",
     "cardArt": "assets/cards/libra.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Черви • Воин (Стойкость). Ульта: «Soul Slash»."
+    "teaser": "Черви • Воин (Стойкость). Ульта: «Soul Slash».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/libra.webp"
   },
   {
     "slug": "mazu",
@@ -9126,7 +9267,10 @@
       "Не закрывает нехватку собственного ДПС команды — её ценность раскрывается только при сильном керри.",
       "В отрядах, где выживаемость уже стабильна и без дополнительной защиты, слот Мацзу становится избыточным.",
       "Для раскрытия стартовой Ульты и полного потенциала требует прокачки Релика как минимум до +20."
-    ]
+    ],
+    "releaseDate": "2026-09-30",
+    "releaseOrder": 25,
+    "gameCardArt": "assets/cards/mazu.webp"
   },
   {
     "slug": "medusa",
@@ -9323,7 +9467,10 @@
     "guideUrl": "hero.html?id=medusa",
     "cardArt": "assets/cards/medusa.webp",
     "tierBadge": "Тир D",
-    "teaser": "Пики • Стрелок (Магия). Ульта: «Petrifying Gaze»."
+    "teaser": "Пики • Стрелок (Магия). Ульта: «Petrifying Gaze».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/medusa.webp"
   },
   {
     "slug": "mengpo",
@@ -9535,7 +9682,10 @@
     "guideUrl": "hero.html?id=mengpo",
     "cardArt": "assets/cards/mengpo.webp",
     "tierBadge": "Тир S",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Samsara's Shore»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Samsara's Shore».",
+    "releaseDate": "2026-03-18",
+    "releaseOrder": 6,
+    "gameCardArt": "assets/cards/mengpo.webp"
   },
   {
     "slug": "meret",
@@ -9743,7 +9893,10 @@
     "guideUrl": "hero.html?id=meret",
     "cardArt": "assets/cards/meret.webp",
     "tierBadge": "Тир S",
-    "teaser": "Буби • Саппорт (Магия). Ульта: «All Heavens in Praise»."
+    "teaser": "Буби • Саппорт (Магия). Ульта: «All Heavens in Praise».",
+    "releaseDate": "2026-04-22",
+    "releaseOrder": 10,
+    "gameCardArt": "assets/cards/meret.webp"
   },
   {
     "slug": "momus",
@@ -9959,7 +10112,10 @@
     "guideUrl": "hero.html?id=momus",
     "cardArt": "assets/cards/momus.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Танк (Стойкость). Ульта: «Deceptive Magic»."
+    "teaser": "Пики • Танк (Стойкость). Ульта: «Deceptive Magic».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/momus.webp"
   },
   {
     "slug": "nemesis",
@@ -10160,7 +10316,10 @@
     "guideUrl": "hero.html?id=nemesis",
     "cardArt": "assets/cards/nemesis.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Ассасин (Магия). Ульта: «Air Rend»."
+    "teaser": "Пики • Ассасин (Магия). Ульта: «Air Rend».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/nemesis.webp"
   },
   {
     "slug": "nephtys",
@@ -10363,7 +10522,10 @@
     "guideUrl": "hero.html?id=nephtys",
     "cardArt": "assets/cards/nephtys.webp",
     "tierBadge": "Тир C",
-    "teaser": "Пики • Воин (Стойкость). Ульта: «Wraith Entanglement»."
+    "teaser": "Пики • Воин (Стойкость). Ульта: «Wraith Entanglement».",
+    "releaseDate": "2026-07-08",
+    "releaseOrder": 17,
+    "gameCardArt": "assets/cards/nephtys.webp"
   },
   {
     "slug": "nezha",
@@ -10578,7 +10740,10 @@
     "guideUrl": "hero.html?id=nezha",
     "cardArt": "assets/cards/nezha.webp",
     "tierBadge": "Тир B",
-    "teaser": "Звёздный • Воин (Ловкость). Ульта: «Blossoming Fire Lotus»."
+    "teaser": "Звёздный • Воин (Ловкость). Ульта: «Blossoming Fire Lotus».",
+    "releaseDate": "2026-02-02",
+    "releaseOrder": 2,
+    "gameCardArt": "assets/cards/nezha.webp"
   },
   {
     "slug": "nidhogg",
@@ -10798,7 +10963,10 @@
     "guideUrl": "hero.html?id=nidhogg",
     "cardArt": "assets/cards/nidhogg.webp",
     "tierBadge": "Тир B",
-    "teaser": "Звёздный • Стрелок (Ловкость). Ульта: «Dragon's True Form»."
+    "teaser": "Звёздный • Стрелок (Ловкость). Ульта: «Dragon's True Form».",
+    "releaseDate": "2026-11-02",
+    "releaseOrder": 28,
+    "gameCardArt": "assets/cards/nidhogg.webp"
   },
   {
     "slug": "nuba",
@@ -11005,7 +11173,10 @@
     "guideUrl": "hero.html?id=nuba",
     "cardArt": "assets/cards/nuba.webp",
     "tierBadge": "Тир A",
-    "teaser": "Трефы • Воин (Ловкость). Ульта: «Siphon of Souls»."
+    "teaser": "Трефы • Воин (Ловкость). Ульта: «Siphon of Souls».",
+    "releaseDate": "2026-03-04",
+    "releaseOrder": 5,
+    "gameCardArt": "assets/cards/nuba.webp"
   },
   {
     "slug": "nut",
@@ -11206,7 +11377,10 @@
     "guideUrl": "hero.html?id=nut",
     "cardArt": "assets/cards/nut.webp",
     "tierBadge": "Тир A",
-    "teaser": "Пики • Маг (Магия). Ульта: «Celestial Starfall»."
+    "teaser": "Пики • Маг (Магия). Ульта: «Celestial Starfall».",
+    "releaseDate": "2026-06-17",
+    "releaseOrder": 15,
+    "gameCardArt": "assets/cards/nut.webp"
   },
   {
     "slug": "nuwa",
@@ -11424,7 +11598,10 @@
     "guideUrl": "hero.html?id=nuwa",
     "cardArt": "assets/cards/nuwa.webp",
     "tierBadge": "Тир B",
-    "teaser": "Звёздный • Танк (Стойкость). Ульта: «Law of Creation»."
+    "teaser": "Звёздный • Танк (Стойкость). Ульта: «Law of Creation».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/nuwa.webp"
   },
   {
     "slug": "nymphia",
@@ -11529,7 +11706,10 @@
     "guideUrl": "hero.html?id=nymphia",
     "cardArt": "assets/cards/nymphia.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Пики • Маг (Магия). Ульта: «Bubble Pop»."
+    "teaser": "Пики • Маг (Магия). Ульта: «Bubble Pop».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/nymphia.webp"
   },
   {
     "slug": "nyx",
@@ -11732,7 +11912,10 @@
     "guideUrl": "hero.html?id=nyx",
     "cardArt": "assets/cards/nyx.webp",
     "tierBadge": "Тир A",
-    "teaser": "Звёздный • Ассасин (Ловкость). Ульта: «Evernight Raid»."
+    "teaser": "Звёздный • Ассасин (Ловкость). Ульта: «Evernight Raid».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/nyx.webp"
   },
   {
     "slug": "pan",
@@ -11936,7 +12119,10 @@
     "guideUrl": "hero.html?id=pan",
     "cardArt": "assets/cards/pan.webp",
     "tierBadge": "Тир B",
-    "teaser": "Трефы • Саппорт (Магия). Ульта: «Panic Whispers»."
+    "teaser": "Трефы • Саппорт (Магия). Ульта: «Panic Whispers».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/pan.webp"
   },
   {
     "slug": "phoenix",
@@ -12147,7 +12333,10 @@
     "guideUrl": "hero.html?id=phoenix",
     "cardArt": "assets/cards/phoenix.webp",
     "tierBadge": "Тир B",
-    "teaser": "Буби • Маг (Магия). Ульта: «Flaming Rebirth»."
+    "teaser": "Буби • Маг (Магия). Ульта: «Flaming Rebirth».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/phoenix.webp"
   },
   {
     "slug": "pisces",
@@ -12292,7 +12481,10 @@
     "guideUrl": "hero.html?id=pisces",
     "cardArt": "assets/cards/pisces.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Пики • Маг (Магия). Ульта: «Siren's Ward»."
+    "teaser": "Пики • Маг (Магия). Ульта: «Siren's Ward».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/pisces.webp"
   },
   {
     "slug": "poseidon",
@@ -12493,7 +12685,10 @@
     "guideUrl": "hero.html?id=poseidon",
     "cardArt": "assets/cards/poseidon.webp",
     "tierBadge": "Тир S",
-    "teaser": "Пики • Воин (Стойкость). Ульта: «Грозная волна»."
+    "teaser": "Пики • Воин (Стойкость). Ульта: «Грозная волна».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/poseidon.webp"
   },
   {
     "slug": "prometheus",
@@ -12703,7 +12898,10 @@
     "guideUrl": "hero.html?id=prometheus",
     "cardArt": "assets/cards/prometheus.webp",
     "tierBadge": "Тир C",
-    "teaser": "Черви • Танк (Стойкость). Ульта: «Fetters of Defiance»."
+    "teaser": "Черви • Танк (Стойкость). Ульта: «Fetters of Defiance».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/prometheus.webp"
   },
   {
     "slug": "ratatoskr",
@@ -12808,7 +13006,10 @@
     "guideUrl": "hero.html?id=ratatoskr",
     "cardArt": "assets/cards/ratatoskr.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Pinecone Express»."
+    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Pinecone Express».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/ratatoskr.webp"
   },
   {
     "slug": "sagittarius",
@@ -12955,7 +13156,10 @@
     "guideUrl": "hero.html?id=sagittarius",
     "cardArt": "assets/cards/sagittarius.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Буби • Стрелок (Ловкость). Ульта: «Aurora Arrow»."
+    "teaser": "Буби • Стрелок (Ловкость). Ульта: «Aurora Arrow».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/sagittarius.webp"
   },
   {
     "slug": "scorpio",
@@ -13100,7 +13304,10 @@
     "guideUrl": "hero.html?id=scorpio",
     "cardArt": "assets/cards/scorpio.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Пики • Ассасин (Ловкость). Ульта: «Stealthy Scorpion»."
+    "teaser": "Пики • Ассасин (Ловкость). Ульта: «Stealthy Scorpion».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/scorpio.webp"
   },
   {
     "slug": "sekhmet",
@@ -13305,7 +13512,10 @@
     "guideUrl": "hero.html?id=sekhmet",
     "cardArt": "assets/cards/sekhmet.webp",
     "tierBadge": "Тир D",
-    "teaser": "Буби • Воин (Стойкость). Ульта: «Taste My Claws!»."
+    "teaser": "Буби • Воин (Стойкость). Ульта: «Taste My Claws!».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/sekhmet.webp"
   },
   {
     "slug": "serket",
@@ -13512,7 +13722,10 @@
     "guideUrl": "hero.html?id=serket",
     "cardArt": "assets/cards/serket.webp",
     "tierBadge": "Тир B",
-    "teaser": "Буби • Воин (Стойкость). Ульта: «Sandborn Swarm»."
+    "teaser": "Буби • Воин (Стойкость). Ульта: «Sandborn Swarm».",
+    "releaseDate": "2026-05-20",
+    "releaseOrder": 12,
+    "gameCardArt": "assets/cards/serket.webp"
   },
   {
     "slug": "set",
@@ -13725,7 +13938,10 @@
     "guideUrl": "hero.html?id=set",
     "cardArt": "assets/cards/set.webp",
     "tierBadge": "Тир A",
-    "teaser": "Буби • Воин (Ловкость). Ульта: «Frenzied Sand Whirl»."
+    "teaser": "Буби • Воин (Ловкость). Ульта: «Frenzied Sand Whirl».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/set.webp"
   },
   {
     "slug": "skadi",
@@ -13928,7 +14144,10 @@
     "guideUrl": "hero.html?id=skadi",
     "cardArt": "assets/cards/skadi.webp",
     "tierBadge": "Тир A",
-    "teaser": "Пики • Маг (Магия). Ульта: «Drifting Vortex»."
+    "teaser": "Пики • Маг (Магия). Ульта: «Drifting Vortex».",
+    "releaseDate": "2026-04-01",
+    "releaseOrder": 7,
+    "gameCardArt": "assets/cards/skadi.webp"
   },
   {
     "slug": "surtr",
@@ -14127,7 +14346,10 @@
     "guideUrl": "hero.html?id=surtr",
     "cardArt": "assets/cards/surtr.webp",
     "tierBadge": "Тир D",
-    "teaser": "Черви • Маг (Магия). Ульта: «Burn to Ashes»."
+    "teaser": "Черви • Маг (Магия). Ульта: «Burn to Ashes».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/surtr.webp"
   },
   {
     "slug": "tailao",
@@ -14232,7 +14454,10 @@
     "guideUrl": "hero.html?id=tailao",
     "cardArt": "assets/cards/tailao.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Черви • Воин (Стойкость). Ульта: «Fork Frenzy»."
+    "teaser": "Черви • Воин (Стойкость). Ульта: «Fork Frenzy».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/tailao.webp"
   },
   {
     "slug": "taurus",
@@ -14391,7 +14616,10 @@
     "guideUrl": "hero.html?id=taurus",
     "cardArt": "assets/cards/taurus.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Черви • Танк (Стойкость). Ульта: «Asking For A Fight?»."
+    "teaser": "Черви • Танк (Стойкость). Ульта: «Asking For A Fight?».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/taurus.webp"
   },
   {
     "slug": "tefnut",
@@ -14609,7 +14837,10 @@
     "guideUrl": "hero.html?id=tefnut",
     "cardArt": "assets/cards/tefnut.webp",
     "tierBadge": "Тир B",
-    "teaser": "Пики • Саппорт (Магия). Ульта: «Soothing Rain»."
+    "teaser": "Пики • Саппорт (Магия). Ульта: «Soothing Rain».",
+    "releaseDate": "2026-02-04",
+    "releaseOrder": 3,
+    "gameCardArt": "assets/cards/tefnut.webp"
   },
   {
     "slug": "treant",
@@ -14716,7 +14947,10 @@
     "guideUrl": "hero.html?id=treant",
     "cardArt": "assets/cards/treant.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Трефы • Воин (Стойкость). Ульта: «Lush Cosmos»."
+    "teaser": "Трефы • Воин (Стойкость). Ульта: «Lush Cosmos».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/treant.webp"
   },
   {
     "slug": "ullr",
@@ -14922,7 +15156,10 @@
     "guideUrl": "hero.html?id=ullr",
     "cardArt": "assets/cards/ullr.webp",
     "tierBadge": "Тир D",
-    "teaser": "Черви • Танк (Стойкость). Ульта: «The Ultimate Snowball»."
+    "teaser": "Черви • Танк (Стойкость). Ульта: «The Ultimate Snowball».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/ullr.webp"
   },
   {
     "slug": "ushabti",
@@ -15027,7 +15264,10 @@
     "guideUrl": "hero.html?id=ushabti",
     "cardArt": "assets/cards/ushabti.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Буби • Маг (Магия). Ульта: «Petrification Curse»."
+    "teaser": "Буби • Маг (Магия). Ульта: «Petrification Curse».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/ushabti.webp"
   },
   {
     "slug": "virgo",
@@ -15176,7 +15416,10 @@
     "guideUrl": "hero.html?id=virgo",
     "cardArt": "assets/cards/virgo.webp",
     "tierBadge": "Тир N/A",
-    "teaser": "Пики • Стрелок (Ловкость). Ульта: «Logos Support»."
+    "teaser": "Пики • Стрелок (Ловкость). Ульта: «Logos Support».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/virgo.webp"
   },
   {
     "slug": "wenshen",
@@ -15380,7 +15623,10 @@
     "guideUrl": "hero.html?id=wenshen",
     "cardArt": "assets/cards/wenshen.webp",
     "tierBadge": "Тир B",
-    "teaser": "Трефы • Саппорт (Магия). Ульта: «Star of Ill Omen»."
+    "teaser": "Трефы • Саппорт (Магия). Ульта: «Star of Ill Omen».",
+    "releaseDate": "2026-04-08",
+    "releaseOrder": 9,
+    "gameCardArt": "assets/cards/wenshen.webp"
   },
   {
     "slug": "xuannv",
@@ -15585,7 +15831,10 @@
     "guideUrl": "hero.html?id=xuannv",
     "cardArt": "assets/cards/xuannv.webp",
     "tierBadge": "Тир A",
-    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Outplay the Heavens»."
+    "teaser": "Трефы • Стрелок (Ловкость). Ульта: «Outplay the Heavens».",
+    "releaseDate": "2026-06-24",
+    "releaseOrder": 16,
+    "gameCardArt": "assets/cards/xuannv.webp"
   },
   {
     "slug": "yanluo",
@@ -15790,7 +16039,10 @@
     "guideUrl": "hero.html?id=yanluo",
     "cardArt": "assets/cards/yanluo.webp",
     "tierBadge": "Тир B",
-    "teaser": "Черви • Воин (Стойкость). Ульта: «Underworld Arbitration»."
+    "teaser": "Черви • Воин (Стойкость). Ульта: «Underworld Arbitration».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/yanluo.webp"
   },
   {
     "slug": "yaoji",
@@ -16012,7 +16264,10 @@
       "Сама Ульта даёт лишь 5–6 стаков — без Скила 1 и Релика +30 (и проков от потери HP носителя) до 10 стаков добраться сложно.",
       "Жёстко привязана к самому переднему союзнику: ранняя смерть фронта выключает поле, защиту и доп. касты Релика.",
       "Требует высоких вложений (минимум Mythic + Релик 30) и проседает в слишком быстрых боях, где всё решается до разгона стаков."
-    ]
+    ],
+    "releaseDate": "2026-10-14",
+    "releaseOrder": 26,
+    "gameCardArt": "assets/cards/yaoji.webp"
   },
   {
     "slug": "yuelao",
@@ -16212,7 +16467,10 @@
     "guideUrl": "hero.html?id=yuelao",
     "cardArt": "assets/cards/yuelao.webp",
     "tierBadge": "Тир B",
-    "teaser": "Черви • Саппорт (Магия). Ульта: «Fated Affection»."
+    "teaser": "Черви • Саппорт (Магия). Ульта: «Fated Affection».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/yuelao.webp"
   },
   {
     "slug": "zaojun",
@@ -16399,7 +16657,10 @@
     "guideUrl": "hero.html?id=zaojun",
     "cardArt": "assets/cards/zaojun.webp",
     "tierBadge": "Тир S",
-    "teaser": "Черви • Стрелок (Магия). Ульта: «Unbound Blaze of Kindling»."
+    "teaser": "Черви • Стрелок (Магия). Ульта: «Unbound Blaze of Kindling».",
+    "releaseDate": "2026-09-16",
+    "releaseOrder": 23,
+    "gameCardArt": "assets/cards/zaojun.webp"
   },
   {
     "slug": "zeus",
@@ -16598,6 +16859,9 @@
     "guideUrl": "hero.html?id=zeus",
     "cardArt": "assets/cards/zeus.webp",
     "tierBadge": "Тир A",
-    "teaser": "Звёздный • Маг (Магия). Ульта: «Всемогущий громовой удар»."
+    "teaser": "Звёздный • Маг (Магия). Ульта: «Всемогущий громовой удар».",
+    "releaseDate": "",
+    "releaseOrder": 0,
+    "gameCardArt": "assets/cards/zeus.webp"
   }
 ]

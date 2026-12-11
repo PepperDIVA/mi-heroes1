@@ -124,35 +124,63 @@
     isAuthed = false;
   }
 
+  function mergeEditedFields(localHero, remoteHero) {
+    if (!remoteHero || !remoteHero.isEdited) return localHero;
+    const copy = Object.assign({}, localHero);
+    const strFields = ['nameRu', 'tierBadge', 'teaser', 'roleSummary', 'verdictLead', 'verdictBody', 'updatedAt'];
+    strFields.forEach(k => {
+      if (typeof remoteHero[k] === 'string') copy[k] = remoteHero[k];
+    });
+    if (typeof remoteHero.hasGuide === 'boolean') copy.hasGuide = remoteHero.hasGuide;
+    if (remoteHero.skillTexts && typeof remoteHero.skillTexts === 'object') {
+      copy.skillTexts = Object.assign({}, copy.skillTexts || {}, remoteHero.skillTexts);
+    }
+    if (Array.isArray(remoteHero.pros)) copy.pros = remoteHero.pros.slice();
+    if (Array.isArray(remoteHero.cons)) copy.cons = remoteHero.cons.slice();
+    copy.isEdited = true;
+    return copy;
+  }
+
   async function fetchHeroes(force) {
     if (cachedHeroes && !force) return cachedHeroes;
+    let baseList = [];
+    try {
+      const res = await fetch(STATIC_JSON_FALLBACK, { cache: 'no-cache' });
+      if (res.ok) {
+        const json = await res.json();
+        baseList = Array.isArray(json) ? json : (json.heroes || []);
+      }
+    } catch (_) {
+      // ignore
+    }
+
     try {
       const data = await apiJson(`${API_BASE}/heroes`);
       if (Array.isArray(data.heroes)) {
-        cachedHeroes = data.heroes;
+        if (!baseList.length) {
+          cachedHeroes = data.heroes;
+          return cachedHeroes;
+        }
+        const remoteMap = new Map(data.heroes.map(h => [h.slug, h]));
+        cachedHeroes = baseList.map(localHero => mergeEditedFields(localHero, remoteMap.get(localHero.slug)));
         return cachedHeroes;
       }
     } catch (_) {
-      // fallback to local static JSON when running offline
+      // fallback to local static JSON when offline
     }
-    const res = await fetch(STATIC_JSON_FALLBACK);
-    if (!res.ok) throw new Error('Не удалось загрузить каталог героев');
-    const json = await res.json();
-    cachedHeroes = Array.isArray(json) ? json : (json.heroes || []);
+
+    if (!baseList.length) throw new Error('Не удалось загрузить каталог героев');
+    cachedHeroes = baseList;
     return cachedHeroes;
   }
 
   async function fetchHero(slug) {
-    try {
-      const data = await apiJson(`${API_BASE}/heroes/${encodeURIComponent(slug)}`);
-      if (data.hero) return data.hero;
-    } catch (_) {
-      // fallback
-    }
     const all = await fetchHeroes();
-    const found = all.find(h => h.slug === slug);
-    if (!found) throw new Error(`Герой "${slug}" не найден`);
-    return found;
+    const localFound = all.find(h => h.slug === slug);
+    if (localFound) return localFound;
+    const data = await apiJson(`${API_BASE}/heroes/${encodeURIComponent(slug)}`);
+    if (data.hero) return data.hero;
+    throw new Error(`Герой "${slug}" не найден`);
   }
 
   async function saveHero(slug, patch) {

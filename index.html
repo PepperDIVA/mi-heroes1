@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg-dark: #07040e;
-      --bg-panel: rgba(18, 10, 28, 0.8);
+      --bg-panel: rgba(18, 10, 28, 0.82);
       --gold-primary: #f2cf78;
       --gold-bright: #ffe699;
       --gold-dark: #b9892f;
@@ -371,6 +371,14 @@
       object-fit: contain;
     }
 
+    /* Tier Pill Accents */
+    .pill-btn.tier-s { border-color: rgba(242, 207, 120, 0.42); color: #ffe699; }
+    .pill-btn.tier-a { border-color: rgba(86, 239, 198, 0.36); color: #9cf8e0; }
+    .pill-btn.tier-b { border-color: rgba(112, 181, 255, 0.36); color: #a7d1ff; }
+    .pill-btn.tier-s.active { background: linear-gradient(135deg, rgba(242, 207, 120, 0.35), rgba(196, 146, 52, 0.35)); color: #fff6d6; }
+    .pill-btn.tier-a.active { background: rgba(86, 239, 198, 0.22); border-color: #56efc6; color: #d6fff4; }
+    .pill-btn.tier-b.active { background: rgba(112, 181, 255, 0.22); border-color: #70b5ff; color: #dcecff; }
+
     /* Deck Grid */
     .deck-status-bar {
       display: flex;
@@ -406,49 +414,38 @@
       aspect-ratio: 5 / 7.3;
       perspective: 1200px;
       cursor: pointer;
-      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--i, 0) * 18ms);
+      animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 16ms);
     }
 
     @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Suit Color Palettes */
     .playing-card[data-faction="diamonds"] {
       --suit-color: #f2cf78;
-      --suit-glow: rgba(242, 207, 120, 0.42);
-      --suit-bg: rgba(44, 29, 12, 0.88);
+      --suit-glow: rgba(242, 207, 120, 0.44);
     }
     .playing-card[data-faction="clubs"] {
       --suit-color: #56efc6;
-      --suit-glow: rgba(86, 239, 198, 0.38);
-      --suit-bg: rgba(11, 34, 30, 0.88);
+      --suit-glow: rgba(86, 239, 198, 0.4);
     }
     .playing-card[data-faction="hearts"] {
       --suit-color: #ff6b81;
-      --suit-glow: rgba(255, 107, 129, 0.4);
-      --suit-bg: rgba(44, 14, 22, 0.88);
+      --suit-glow: rgba(255, 107, 129, 0.42);
     }
     .playing-card[data-faction="spades"] {
       --suit-color: #70b5ff;
-      --suit-glow: rgba(112, 181, 255, 0.38);
-      --suit-bg: rgba(13, 25, 44, 0.88);
+      --suit-glow: rgba(112, 181, 255, 0.4);
     }
     .playing-card[data-faction="starglint"] {
       --suit-color: #c78dff;
-      --suit-glow: rgba(199, 141, 255, 0.42);
-      --suit-bg: rgba(30, 14, 48, 0.88);
+      --suit-glow: rgba(199, 141, 255, 0.44);
     }
 
-    /* IMPORTANT: Do NOT set overflow:hidden on .card-inner (flattens 3D preserve-3d in browsers) */
+    /* IMPORTANT: No overflow:hidden on .card-inner; NO :focus-within flip so Back navigation never stays stuck */
     .card-inner {
       position: relative;
       width: 100%;
@@ -460,116 +457,99 @@
     }
 
     @media (hover: hover) {
-      .playing-card:hover .card-inner,
-      .playing-card:focus-within .card-inner {
+      .playing-card:hover .card-inner {
         transform: rotateY(180deg) translateY(-6px);
+      }
+      .playing-card:hover .card-front {
+        pointer-events: none;
       }
     }
 
     .playing-card.is-flipped .card-inner {
       transform: rotateY(180deg) translateY(-4px);
     }
+    .playing-card.is-flipped .card-front {
+      pointer-events: none;
+    }
 
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border: 1.5px solid color-mix(in srgb, var(--suit-color) 52%, transparent);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 0, 0, 0.4);
-      transition: box-shadow 0.4s ease;
+      border: 1.5px solid rgba(208, 174, 110, 0.48);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68), 0 0 18px rgba(0, 0, 0, 0.45);
+      transition: box-shadow 0.4s ease, border-color 0.35s ease;
     }
 
     .playing-card:hover .card-face {
-      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.78), 0 0 28px var(--suit-glow);
+      border-color: color-mix(in srgb, var(--suit-color) 70%, transparent);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.8), 0 0 28px var(--suit-glow);
     }
 
-    /* FRONT FACE */
+    /* DEFAULT FACE (FRONT): Tarot Card Back */
     .card-front {
-      background: radial-gradient(circle at 50% 35%, var(--suit-bg) 0%, #0b0614 82%);
-      display: flex;
-      flex-direction: column;
-      padding: 10px;
+      background: #1d141c;
     }
 
-    /* Subtle foil shimmer sweep */
+    .card-back-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .playing-card:hover .card-back-art {
+      transform: scale(1.03);
+    }
+
+    /* Subtle shimmer sweep on hover */
     .card-front::before {
       content: '';
       position: absolute;
       inset: -40%;
-      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.14) 50%, transparent 62%);
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 240, 200, 0.14) 50%, transparent 62%);
       transform: translateX(-65%) rotate(12deg);
       transition: transform 0.85s ease;
       pointer-events: none;
-      z-index: 4;
+      z-index: 2;
     }
 
     .playing-card:hover .card-front::before {
       transform: translateX(65%) rotate(12deg);
     }
 
-    .card-inner-frame {
-      position: relative;
-      flex: 1;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--suit-color) 35%, rgba(255, 255, 255, 0.12));
-      background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--suit-color) 18%, #12091c), #090510 75%);
-    }
-
-    .card-art {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-    }
-
-    .corner-index {
+    .front-suit-chip {
       position: absolute;
+      top: 10px;
+      left: 10px;
       z-index: 3;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      line-height: 1;
-      padding: 4px 6px;
-      border-radius: 8px;
-      background: rgba(8, 5, 14, 0.74);
+      justify-content: center;
+      background: rgba(14, 9, 20, 0.78);
       backdrop-filter: blur(6px);
-      border: 1px solid color-mix(in srgb, var(--suit-color) 40%, transparent);
+      border: 1px solid color-mix(in srgb, var(--suit-color) 55%, transparent);
       color: var(--suit-color);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-      pointer-events: none;
-    }
-
-    .corner-index.top-left {
-      top: 7px;
-      left: 7px;
-    }
-
-    .corner-index.bottom-right {
-      bottom: 42px;
-      right: 7px;
-      transform: rotate(180deg);
-    }
-
-    .corner-rank {
-      font-family: var(--font-latin);
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .corner-suit {
       font-size: 0.85rem;
-      margin-top: 1px;
+      line-height: 1;
+      text-shadow: 0 0 8px var(--suit-glow);
+      pointer-events: none;
     }
 
     .card-top-badge {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 10px;
+      right: 10px;
       z-index: 3;
       padding: 3px 9px;
       border-radius: 999px;
@@ -582,89 +562,116 @@
     }
 
     .card-top-badge.is-guide {
-      background: linear-gradient(135deg, rgba(242, 207, 120, 0.92), rgba(212, 152, 47, 0.92));
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.94), rgba(212, 152, 47, 0.94));
       color: #130b1c;
       box-shadow: 0 0 14px rgba(242, 207, 120, 0.6);
     }
 
     .card-top-badge.is-tier {
-      background: rgba(10, 6, 18, 0.8);
-      border: 1px solid color-mix(in srgb, var(--suit-color) 48%, transparent);
+      background: rgba(12, 7, 20, 0.82);
+      border: 1px solid color-mix(in srgb, var(--suit-color) 52%, transparent);
       color: var(--suit-color);
     }
 
     .card-nameplate {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
       z-index: 3;
-      padding: 26px 10px 8px;
-      background: linear-gradient(to top, rgba(7, 4, 14, 0.98) 28%, rgba(7, 4, 14, 0.76) 70%, transparent 100%);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(13, 8, 20, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(242, 207, 120, 0.34);
       text-align: center;
+      pointer-events: none;
     }
 
     .card-name-ru {
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: #fff;
+      color: #fff6e0;
       line-height: 1.08;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
     .card-name-en {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-top: 2px;
+      margin-top: 1px;
       opacity: 0.85;
     }
 
-    /* BACK FACE */
+    /* FLIPPED FACE (BACK): Official In-Game Art + Full Hero Info */
     .card-back {
       transform: rotateY(180deg);
-      background:
-        radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--suit-color) 18%, transparent), transparent 60%),
-        repeating-linear-gradient(45deg, rgba(242, 207, 120, 0.045) 0 1px, transparent 1px 16px),
-        repeating-linear-gradient(-45deg, rgba(242, 207, 120, 0.045) 0 1px, transparent 1px 16px),
-        linear-gradient(165deg, #160c24 0%, #090510 100%);
-      padding: 12px;
+      background: #090510;
       display: flex;
       flex-direction: column;
     }
 
+    .back-game-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      z-index: 0;
+    }
+
+    .back-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to top,
+        rgba(7, 4, 14, 0.98) 25%,
+        rgba(7, 4, 14, 0.86) 48%,
+        rgba(7, 4, 14, 0.24) 72%,
+        rgba(7, 4, 14, 0.62) 100%
+      );
+      pointer-events: none;
+    }
+
     .card-back-inner {
+      position: relative;
+      z-index: 2;
       flex: 1;
-      border-radius: 12px;
-      border: 1px solid color-mix(in srgb, var(--suit-color) 42%, rgba(242, 207, 120, 0.25));
-      background: rgba(9, 5, 16, 0.72);
-      padding: 12px 11px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 7px;
-      position: relative;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .back-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .back-suit-icons {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 2px;
+      gap: 6px;
     }
 
     .back-icon-ring {
-      width: 38px;
-      height: 38px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      padding: 5px;
-      background: rgba(16, 10, 26, 0.92);
+      padding: 4px;
+      background: rgba(11, 6, 20, 0.86);
+      backdrop-filter: blur(6px);
       border: 1.5px solid color-mix(in srgb, var(--suit-color) 65%, transparent);
-      box-shadow: 0 0 14px var(--suit-glow);
+      box-shadow: 0 0 12px var(--suit-glow);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -676,18 +683,47 @@
       object-fit: contain;
     }
 
+    .back-top-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .back-release-chip {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(9, 5, 16, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .back-bottom-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+    }
+
     .back-suit-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--suit-color);
-      line-height: 1.15;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .back-hero-name {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 800;
       color: #fff;
+      line-height: 1.15;
     }
 
     .back-meta-pills {
@@ -698,38 +734,36 @@
     }
 
     .back-pill {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e6d8f2;
     }
 
     .back-pill.gold {
-      background: rgba(242, 207, 120, 0.15);
-      border-color: rgba(242, 207, 120, 0.42);
+      background: rgba(242, 207, 120, 0.18);
+      border-color: rgba(242, 207, 120, 0.45);
       color: var(--gold-bright);
     }
 
     .back-teaser {
-      font-size: 0.74rem;
-      line-height: 1.45;
-      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1.38;
+      color: #d6c8e4;
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin: auto 0;
     }
 
     .back-actions {
       width: 100%;
       display: flex;
       gap: 6px;
-      margin-top: auto;
-      padding-top: 4px;
+      margin-top: 2px;
     }
 
     .back-cta {
@@ -746,6 +780,7 @@
       letter-spacing: 0.4px;
       background: linear-gradient(135deg, color-mix(in srgb, var(--suit-color) 85%, #fff), var(--suit-color));
       color: #0b0614;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
       transition: filter 0.2s ease, transform 0.2s ease;
     }
 
@@ -758,7 +793,7 @@
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid rgba(242, 207, 120, 0.45);
-      background: rgba(20, 11, 32, 0.88);
+      background: rgba(20, 11, 32, 0.9);
       color: var(--gold-bright);
       font-size: 0.76rem;
       font-weight: 700;
@@ -770,15 +805,14 @@
     }
 
     @media (max-width: 540px) {
-      .card-front { padding: 6px; }
-      .card-back { padding: 7px; }
-      .card-back-inner { padding: 8px 7px; gap: 4px; justify-content: space-between; }
-      .corner-index { padding: 3px 5px; }
-      .corner-rank { font-size: 0.8rem; }
-      .corner-index.bottom-right { bottom: 36px; }
-      .card-name-ru { font-size: 1.05rem; }
-      .back-icon-ring { width: 28px; height: 28px; padding: 4px; }
-      .back-suit-title { font-size: 0.96rem; }
+      .front-suit-chip { top: 7px; left: 7px; width: 22px; height: 22px; font-size: 0.75rem; }
+      .card-top-badge { top: 7px; right: 7px; padding: 2px 7px; font-size: 0.6rem; }
+      .card-nameplate { left: 7px; right: 7px; bottom: 7px; padding: 5px 6px; }
+      .card-name-ru { font-size: 0.98rem; }
+      .card-name-en { font-size: 0.56rem; }
+      .card-back-inner { padding: 7px; }
+      .back-icon-ring { width: 24px; height: 24px; padding: 3px; }
+      .back-suit-title { font-size: 0.98rem; }
       .back-hero-name { font-size: 0.78rem; }
       .back-meta-pills .back-pill:nth-child(n+3) { display: none; }
       .back-teaser { display: none; }
@@ -835,7 +869,7 @@
     <header class="hub-header">
       <div class="hub-kicker">✦ Motto Immortal · Игровой каталог ✦</div>
       <h1 class="hub-title">Колода Героев</h1>
-      <p class="hub-subtitle">Наведите на игральную карту (или нажмите на телефоне), чтобы перевернуть её, узнать масть и роль персонажа и перейти к подробному гайду.</p>
+      <p class="hub-subtitle">Наведите на карту Таро (или нажмите на телефоне), чтобы открыть игровой арт, масть и роль персонажа и перейти к подробному гайду.</p>
     </header>
 
     <section class="filter-panel" aria-label="Фильтры героев">
@@ -845,19 +879,11 @@
           <input type="search" id="searchInput" class="search-input" placeholder="Поиск по имени (Мацзу, Яоцзи, Zeus) или тегу...">
         </div>
 
-        <select id="tierSelect" class="filter-select" aria-label="Фильтр по тиру">
-          <option value="">Все тиры</option>
-          <option value="S+">Тир S+</option>
-          <option value="S">Тир S</option>
-          <option value="A">Тир A</option>
-          <option value="B">Тир B</option>
-          <option value="C">Тир C</option>
-        </select>
-
         <select id="sortSelect" class="filter-select" aria-label="Сортировка">
           <option value="guide">Сначала с гайдом</option>
+          <option value="release-desc">По дате выхода (сначала новые)</option>
+          <option value="release-asc">По дате выхода (сначала старые)</option>
           <option value="tier">По тиру</option>
-          <option value="rarity">По редкости</option>
           <option value="name">По имени (А–Я)</option>
         </select>
 
@@ -887,19 +913,22 @@
           <button type="button" class="pill-btn" data-val="assassin"><img src="assets/icons/classes/assassin.webp" alt="">Ассасин</button>
         </div>
 
-        <div class="filter-group-row" data-filter-group="rarity">
-          <span class="filter-group-label">Редкость</span>
+        <div class="filter-group-row" data-filter-group="tier">
+          <span class="filter-group-label">Тир</span>
           <button type="button" class="pill-btn active" data-val="">Все</button>
-          <button type="button" class="pill-btn" data-val="legendary">Легендарный (A)</button>
-          <button type="button" class="pill-btn" data-val="epic">Эпический (K)</button>
-          <button type="button" class="pill-btn" data-val="common">Обычный (J)</button>
+          <button type="button" class="pill-btn tier-s" data-val="S">Тир S</button>
+          <button type="button" class="pill-btn tier-a" data-val="A">Тир A</button>
+          <button type="button" class="pill-btn tier-b" data-val="B">Тир B</button>
+          <button type="button" class="pill-btn" data-val="C">Тир C</button>
+          <button type="button" class="pill-btn" data-val="D">Тир D</button>
+          <button type="button" class="pill-btn" data-val="N/A">Без тира</button>
         </div>
       </div>
     </section>
 
     <div class="deck-status-bar">
       <div id="deckCounterText">Показано: <b>0</b> персонажей</div>
-      <div>Нажмите на любую карту для перехода к герою · ✏️ доступно редактирование текстов</div>
+      <div>Наведите на карту для просмотра арта и характеристик · ✏️ доступно редактирование</div>
     </div>
 
     <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
@@ -923,21 +952,13 @@
         starglint: '✦'
       };
 
-      const RARITY_RANK = {
-        legendary: 'A',
-        epic: 'K',
-        common: 'J'
-      };
-
-      const TIER_WEIGHT = { 'S+': 6, 'S': 5, 'A': 4, 'B': 3, 'C': 2, 'D': 1, '': 0 };
-      const RARITY_WEIGHT = { legendary: 3, epic: 2, common: 1 };
+      const TIER_WEIGHT = { 'S+': 6, 'S': 5, 'A': 4, 'B': 3, 'C': 2, 'D': 1, 'N/A': 0, '': 0 };
 
       const state = {
         heroes: [],
         search: '',
         faction: '',
         cls: '',
-        rarity: '',
         tier: '',
         onlyGuides: false,
         sort: 'guide'
@@ -955,13 +976,63 @@
           .replace(/"/g, '&quot;');
       }
 
+      function formatReleaseDate(iso) {
+        if (!iso) return 'Со старта';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}.${parts[1]}.${parts[0]}`;
+      }
+
+      function resetFlippedCards() {
+        grid.querySelectorAll('.playing-card.is-flipped').forEach(c => c.classList.remove('is-flipped'));
+        if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.playing-card')) {
+          document.activeElement.blur();
+        }
+      }
+
+      // Fix stuck-flip when returning via browser Back button (including bfcache)
+      window.addEventListener('pageshow', resetFlippedCards);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) resetFlippedCards();
+      });
+
+      function compareReleaseDesc(a, b) {
+        const da = a.releaseDate || '';
+        const db = b.releaseDate || '';
+        if (da !== db) {
+          if (!da) return 1;
+          if (!db) return -1;
+          return db.localeCompare(da);
+        }
+        const oa = a.releaseOrder || 0;
+        const ob = b.releaseOrder || 0;
+        if (oa !== ob) return ob - oa;
+        return (a.nameRu || a.nameEn).localeCompare(b.nameRu || b.nameEn, 'ru');
+      }
+
+      function compareReleaseAsc(a, b) {
+        const da = a.releaseDate || '';
+        const db = b.releaseDate || '';
+        if (da !== db) {
+          if (!da) return -1; // launch roster came first
+          if (!db) return 1;
+          return da.localeCompare(db);
+        }
+        const oa = a.releaseOrder || 0;
+        const ob = b.releaseOrder || 0;
+        if (oa !== ob) return oa - ob;
+        return (a.nameRu || a.nameEn).localeCompare(b.nameRu || b.nameEn, 'ru');
+      }
+
       function applyFilters() {
         const q = state.search.trim().toLowerCase();
         let list = state.heroes.filter(h => {
           if (state.faction && h.faction !== state.faction) return false;
           if (state.cls && h.class !== state.cls) return false;
-          if (state.rarity && h.rarity !== state.rarity) return false;
-          if (state.tier && (h.tier || '') !== state.tier) return false;
+          if (state.tier) {
+            const ht = h.tier || 'N/A';
+            if (ht !== state.tier) return false;
+          }
           if (state.onlyGuides && !h.hasGuide) return false;
           if (q) {
             const hay = [
@@ -984,12 +1055,13 @@
             if (!!a.hasGuide !== !!b.hasGuide) return a.hasGuide ? -1 : 1;
             const tw = (TIER_WEIGHT[b.tier || ''] || 0) - (TIER_WEIGHT[a.tier || ''] || 0);
             if (tw !== 0) return tw;
+          } else if (state.sort === 'release-desc') {
+            return compareReleaseDesc(a, b);
+          } else if (state.sort === 'release-asc') {
+            return compareReleaseAsc(a, b);
           } else if (state.sort === 'tier') {
             const tw = (TIER_WEIGHT[b.tier || ''] || 0) - (TIER_WEIGHT[a.tier || ''] || 0);
             if (tw !== 0) return tw;
-          } else if (state.sort === 'rarity') {
-            const rw = (RARITY_WEIGHT[b.rarity] || 0) - (RARITY_WEIGHT[a.rarity] || 0);
-            if (rw !== 0) return rw;
           }
           return (a.nameRu || a.nameEn).localeCompare(b.nameRu || b.nameEn, 'ru');
         });
@@ -1016,60 +1088,62 @@
 
         grid.innerHTML = list.map((h, idx) => {
           const suitSym = SUIT_SYMBOLS[h.faction] || '✦';
-          const rankChar = RARITY_RANK[h.rarity] || 'K';
+          const tierVal = h.tier && h.tier !== 'N/A' ? h.tier : '';
           const topBadge = h.hasGuide
             ? `<span class="card-top-badge is-guide">✦ ГАЙД</span>`
-            : (h.tier ? `<span class="card-top-badge is-tier">Тир ${esc(h.tier)}</span>` : '');
+            : (tierVal ? `<span class="card-top-badge is-tier">Тир ${esc(tierVal)}</span>` : '');
           const enSub = h.nameRu && h.nameRu !== h.nameEn
             ? `<div class="card-name-en">${esc(h.nameEn)}</div>`
             : '';
 
+          const gameArt = h.gameCardArt || `assets/cards/${h.slug}.webp`;
           const factionIcon = `assets/icons/factions/${esc(h.faction)}.webp`;
           const classIcon = `assets/icons/classes/${esc(h.class)}.webp`;
-          const tagsHtml = (h.tagsRu || []).slice(0, 3).map(t => `<span class="back-pill">${esc(t)}</span>`).join('');
+          const tagsHtml = (h.tagsRu || []).slice(0, 2).map(t => `<span class="back-pill">${esc(t)}</span>`).join('');
           const teaser = h.teaser || `${h.factionRu} • ${h.classRu} (${h.roleRu})`;
           const ctaText = h.hasGuide ? 'Открыть гайд →' : 'Превью героя →';
+          const releaseLabel = formatReleaseDate(h.releaseDate);
 
           return `
-            <article class="playing-card" data-slug="${esc(h.slug)}" data-faction="${esc(h.faction)}" data-href="${esc(h.guideUrl)}" style="--i:${Math.min(idx, 24)}" tabindex="0" aria-label="${esc(h.nameRu)} — ${esc(h.factionRu)}, ${esc(h.classRu)}">
+            <article class="playing-card" data-slug="${esc(h.slug)}" data-faction="${esc(h.faction)}" data-href="${esc(h.guideUrl)}" style="--i:${Math.min(idx, 20)}" tabindex="0" aria-label="${esc(h.nameRu)} — ${esc(h.factionRu)}, ${esc(h.classRu)}">
               <div class="card-inner">
                 <div class="card-face card-front">
-                  <div class="card-inner-frame">
-                    <div class="corner-index top-left">
-                      <span class="corner-rank">${rankChar}</span>
-                      <span class="corner-suit">${suitSym}</span>
-                    </div>
-                    ${topBadge}
-                    <img class="card-art" src="${esc(h.cardArt)}" alt="${esc(h.nameRu)}" loading="${idx < 8 ? 'eager' : 'lazy'}" decoding="async">
-                    <div class="corner-index bottom-right">
-                      <span class="corner-rank">${rankChar}</span>
-                      <span class="corner-suit">${suitSym}</span>
-                    </div>
-                    <div class="card-nameplate">
-                      <div class="card-name-ru">${esc(h.nameRu || h.nameEn)}</div>
-                      ${enSub}
-                    </div>
+                  <img class="card-back-art" src="assets/card-back.jpg" alt="" loading="${idx < 12 ? 'eager' : 'lazy'}" decoding="async">
+                  <span class="front-suit-chip" title="${esc(h.factionRu)}">${suitSym}</span>
+                  ${topBadge}
+                  <div class="card-nameplate">
+                    <div class="card-name-ru">${esc(h.nameRu || h.nameEn)}</div>
+                    ${enSub}
                   </div>
                 </div>
 
                 <div class="card-face card-back">
+                  <img class="back-game-art" src="${esc(gameArt)}" alt="${esc(h.nameRu || h.nameEn)}" loading="${idx < 10 ? 'eager' : 'lazy'}" decoding="async">
+                  <div class="back-scrim"></div>
                   <div class="card-back-inner">
-                    <div class="back-suit-icons">
-                      <div class="back-icon-ring" title="${esc(h.factionRu)}"><img src="${factionIcon}" alt="${esc(h.factionRu)}"></div>
-                      <div class="back-icon-ring" title="${esc(h.classRu)}"><img src="${classIcon}" alt="${esc(h.classRu)}"></div>
+                    <div class="back-top-row">
+                      <div class="back-suit-icons">
+                        <div class="back-icon-ring" title="${esc(h.factionRu)}"><img src="${factionIcon}" alt="${esc(h.factionRu)}"></div>
+                        <div class="back-icon-ring" title="${esc(h.classRu)}"><img src="${classIcon}" alt="${esc(h.classRu)}"></div>
+                      </div>
+                      <div class="back-top-meta">
+                        ${tierVal ? `<span class="back-pill gold">Тир ${esc(tierVal)}</span>` : ''}
+                        <span class="back-release-chip">${esc(releaseLabel)}</span>
+                      </div>
                     </div>
-                    <div class="back-suit-title">${esc(h.factionRu)} • ${esc(h.classRu)}</div>
-                    <div class="back-hero-name">${esc(h.nameRu || h.nameEn)}</div>
-                    <div class="back-meta-pills">
-                      <span class="back-pill gold">${esc(h.rarityRu)}</span>
-                      ${h.tier ? `<span class="back-pill gold">Тир ${esc(h.tier)}</span>` : ''}
-                      <span class="back-pill">${esc(h.roleRu)}</span>
-                      ${tagsHtml}
-                    </div>
-                    <p class="back-teaser">${esc(teaser)}</p>
-                    <div class="back-actions">
-                      <a class="back-cta" href="${esc(h.guideUrl)}">${ctaText}</a>
-                      <button type="button" class="back-edit-btn" data-edit-slug="${esc(h.slug)}" title="Редактировать тексты">✏️</button>
+
+                    <div class="back-bottom-panel">
+                      <div class="back-suit-title">${esc(h.factionRu)} • ${esc(h.classRu)}</div>
+                      <div class="back-hero-name">${esc(h.nameRu || h.nameEn)}</div>
+                      <div class="back-meta-pills">
+                        <span class="back-pill gold">${esc(h.roleRu)}</span>
+                        ${tagsHtml}
+                      </div>
+                      <p class="back-teaser">${esc(teaser)}</p>
+                      <div class="back-actions">
+                        <a class="back-cta" href="${esc(h.guideUrl)}">${ctaText}</a>
+                        <button type="button" class="back-edit-btn" data-edit-slug="${esc(h.slug)}" title="Редактировать тексты">✏️</button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1087,15 +1161,19 @@
               window.MIAdmin.openDrawer(editBtn.getAttribute('data-edit-slug'));
               return;
             }
-            if (e.target.closest('.back-cta')) return; // natural link navigation
+            if (e.target.closest('.back-cta')) {
+              resetFlippedCards();
+              return;
+            }
 
             if (isTouch && !card.classList.contains('is-flipped')) {
               e.preventDefault();
-              grid.querySelectorAll('.playing-card.is-flipped').forEach(c => c.classList.remove('is-flipped'));
+              resetFlippedCards();
               card.classList.add('is-flipped');
               return;
             }
             const href = card.getAttribute('data-href');
+            resetFlippedCards();
             if (href) window.location.href = href;
           });
 
@@ -1103,6 +1181,7 @@
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               const href = card.getAttribute('data-href');
+              resetFlippedCards();
               if (href) window.location.href = href;
             }
           });
@@ -1112,11 +1191,6 @@
       // Wire Filter Controls
       document.getElementById('searchInput').addEventListener('input', (e) => {
         state.search = e.target.value;
-        applyFilters();
-      });
-
-      document.getElementById('tierSelect').addEventListener('change', (e) => {
-        state.tier = e.target.value;
         applyFilters();
       });
 
@@ -1141,7 +1215,7 @@
             const val = btn.getAttribute('data-val');
             if (group === 'faction') state.faction = val;
             else if (group === 'class') state.cls = val;
-            else if (group === 'rarity') state.rarity = val;
+            else if (group === 'tier') state.tier = val;
             applyFilters();
           });
         });
@@ -1151,12 +1225,10 @@
         state.search = '';
         state.faction = '';
         state.cls = '';
-        state.rarity = '';
         state.tier = '';
         state.onlyGuides = false;
         state.sort = 'guide';
         document.getElementById('searchInput').value = '';
-        document.getElementById('tierSelect').value = '';
         document.getElementById('sortSelect').value = 'guide';
         onlyGuidesBtn.classList.remove('active');
         document.querySelectorAll('[data-filter-group]').forEach(row => {
