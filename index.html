@@ -3,27 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мацзу — Буби Саппорт | Полное Руководство</title>
+  <title>Motto Immortal — Колода Героев | База Знаний</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #090610;
-      --bg-card: rgba(22, 12, 24, 0.78);
-      --bg-card-hover: rgba(34, 17, 36, 0.9);
+      --bg-dark: #07040e;
+      --bg-panel: rgba(18, 10, 28, 0.8);
       --gold-primary: #f2cf78;
       --gold-bright: #ffe699;
-      --gold-dark: #c49234;
-      --gold-border: rgba(242, 207, 120, 0.36);
-      --crimson-accent: #e05263;
-      --crimson-glow: rgba(224, 82, 99, 0.35);
-      --jade-accent: #6ce5c8;
-      --jade-glow: rgba(108, 229, 200, 0.38);
-      --text-main: #f9f2ec;
-      --text-muted: #cbb9b2;
-      --border-radius-lg: 20px;
-      --border-radius-md: 12px;
+      --gold-dark: #b9892f;
+      --gold-border: rgba(242, 207, 120, 0.34);
+      --text-main: #f7f1fb;
+      --text-muted: #c2b0cf;
       --font-display: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
       --font-latin: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
       --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -43,28 +36,30 @@
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      line-height: 1.6;
       padding-top: 72px;
+      line-height: 1.5;
     }
 
-    /* Ambient Background Image & Layers (100% local) */
-    .bg-layer {
+    .bg-ambient {
       position: fixed;
       inset: 0;
       z-index: -2;
-      background: url("assets/bg-mazu.jpg") center / cover no-repeat;
-      filter: brightness(0.36) contrast(1.12) saturate(1.15);
-      transform: scale(1.02);
-      transition: transform 0.8s ease-out;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(242, 207, 120, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(86, 239, 198, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 78%, rgba(199, 141, 255, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0b0614 0%, #07040e 55%, #050209 100%);
+      pointer-events: none;
     }
 
-    .bg-vignette {
+    .bg-felt {
       position: fixed;
       inset: 0;
       z-index: -1;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(168, 62, 130, 0.14) 0%, rgba(10, 5, 16, 0.78) 66%, #07040c 100%),
-        linear-gradient(to bottom, rgba(9, 5, 15, 0.65) 0%, rgba(10, 6, 16, 0.42) 45%, #07040c 96%);
+      opacity: 0.22;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(242, 207, 120, 0.04) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(242, 207, 120, 0.04) 0 1px, transparent 1px 28px);
       pointer-events: none;
     }
 
@@ -75,7 +70,7 @@
       pointer-events: none;
     }
 
-    /* Fixed Luxury Game Navigation Bar */
+    /* Top Nav */
     .top-nav {
       position: fixed;
       top: 0;
@@ -83,1643 +78,1168 @@
       right: 0;
       height: 70px;
       z-index: 1000;
-      background: rgba(13, 8, 20, 0.88);
+      background: rgba(11, 6, 18, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(242, 207, 120, 0.3);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 0 22px rgba(224, 82, 99, 0.12);
+      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.72);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 2rem;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    .nav-suits {
+      letter-spacing: 3px;
+      color: var(--gold-primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-count-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(242, 207, 120, 0.1);
+      border: 1px solid rgba(242, 207, 120, 0.28);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 20px;
+      gap: 8px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-family: var(--font-body);
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      text-decoration: none;
       cursor: pointer;
       transition: all 0.25s ease;
-      background: rgba(28, 15, 30, 0.72);
-      border: 1px solid rgba(242, 207, 120, 0.4);
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.18), rgba(181, 101, 255, 0.2));
+      border: 1px solid var(--gold-border);
       color: var(--gold-bright);
     }
 
     .nav-btn:hover {
-      background: linear-gradient(135deg, rgba(242, 207, 120, 0.24), rgba(224, 82, 99, 0.32));
       border-color: var(--gold-bright);
-      box-shadow: 0 0 20px rgba(242, 207, 120, 0.38);
+      box-shadow: 0 0 18px rgba(242, 207, 120, 0.35);
       transform: translateY(-1px);
       color: #fff;
     }
 
-    .nav-btn-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      filter: drop-shadow(0 0 6px rgba(242, 207, 120, 0.6));
+    @media (max-width: 720px) {
+      .top-nav { padding: 0 1rem; }
+      .nav-suits { display: none; }
+      .nav-btn { padding: 7px 12px; font-size: 0.74rem; }
+      .nav-count-pill { padding: 5px 10px; font-size: 0.72rem; }
     }
 
-    .nav-btn-icon svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .nav-btn-download {
-      background: linear-gradient(135deg, rgba(242, 207, 120, 0.2), rgba(224, 82, 99, 0.24));
-      border: 1px solid var(--gold-primary);
-      box-shadow: 0 0 16px rgba(242, 207, 120, 0.2);
-    }
-
-    .nav-btn-download:hover {
-      background: linear-gradient(135deg, #f2cf78, #d4982f);
-      color: #12080d;
-      box-shadow: 0 0 25px rgba(242, 207, 120, 0.6);
-    }
-
-    .nav-btn-download:hover .nav-btn-icon svg {
-      fill: #12080d;
-    }
-
-    .nav-center-decor {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--gold-primary);
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      opacity: 0.88;
-    }
-
-    @media (max-width: 768px) {
-      .top-nav {
-        padding: 0 1rem;
-      }
-      .nav-center-decor {
-        display: none;
-      }
-      .nav-btn {
-        padding: 7px 14px;
-        font-size: 0.76rem;
-        letter-spacing: 1px;
-      }
-    }
-
-    /* Container */
+    /* Main Container */
     .container {
-      max-width: 1400px;
+      max-width: 1460px;
       margin: 0 auto;
-      padding: 2.2rem 1.5rem 5rem;
+      padding: 2rem 1.5rem 4.5rem;
       position: relative;
       z-index: 1;
     }
 
-    /* Header Section with Badges Row */
-    .hero-header {
+    /* Header */
+    .hub-header {
       text-align: center;
-      margin-bottom: 3rem;
-      position: relative;
+      margin-bottom: 2.2rem;
     }
 
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(3.8rem, 8.8vw, 7.2rem);
-      font-weight: 700;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      line-height: 1;
-      background: linear-gradient(180deg, #fffdf8 15%, #ffe699 56%, #c49234 92%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 28px rgba(242, 207, 120, 0.35));
-      margin-bottom: 1rem;
-    }
-
-    .hero-badges-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.1rem;
-      margin-top: 0.4rem;
-    }
-
-    .hero-badge-item {
+    .hub-kicker {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 22px;
-      background: linear-gradient(135deg, rgba(34, 17, 36, 0.88), rgba(14, 8, 22, 0.96));
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(242, 207, 120, 0.14);
-      transition: all 0.3s ease;
-    }
-
-    .hero-badge-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-primary);
-      box-shadow: 0 6px 25px rgba(242, 207, 120, 0.28);
-    }
-
-    .hero-badge-icon {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 6px rgba(242, 207, 120, 0.7));
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .hero-badge-text {
-      font-family: var(--font-body);
-      font-size: 0.96rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--gold-bright);
-      line-height: 1;
+      color: var(--gold-primary);
+      margin-bottom: 0.5rem;
     }
 
-    /* Hero Showcase Grid */
-    .hero-showcase {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 2.5rem;
-      margin-bottom: 3.5rem;
+    .hub-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      line-height: 1.02;
+      background: linear-gradient(180deg, #fffdf8 15%, #ffe699 58%, #c49234 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(242, 207, 120, 0.28));
+      margin-bottom: 0.75rem;
+    }
+
+    .hub-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 1.35rem 1.5rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+      margin-bottom: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
       align-items: center;
     }
 
-    @media (max-width: 1024px) {
-      .hero-showcase {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Character Portrait with Ornate Golden Frame */
-    .portrait-wrap {
+    .search-wrap {
       position: relative;
-      border-radius: 28px;
-      padding: 14px;
-      background: linear-gradient(145deg, rgba(242, 207, 120, 0.44), rgba(224, 82, 99, 0.28), rgba(10, 8, 18, 0.96));
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 42px rgba(224, 82, 99, 0.24);
+      flex: 1 1 260px;
     }
 
-    .portrait-frame-inner {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3.4;
-      background: radial-gradient(circle at 50% 35%, rgba(242, 207, 120, 0.16), rgba(28, 16, 36, 0.92) 60%, #090610 100%);
-    }
-
-    .portrait-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      display: block;
-      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), object-position 0.3s ease;
-    }
-
-    .portrait-img.mode-official {
-      object-fit: contain;
-      object-position: center 8%;
-      padding-top: 8px;
-    }
-
-    .portrait-wrap:hover .portrait-img {
-      transform: scale(1.04);
-    }
-
-    /* Local Ornate SVG Frame Overlay */
-    .frame-overlay {
+    .search-icon {
       position: absolute;
-      inset: 0;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-primary);
+      font-size: 0.95rem;
       pointer-events: none;
-      z-index: 2;
     }
 
-    .frame-overlay svg {
+    .search-input {
       width: 100%;
-      height: 100%;
-      display: block;
+      background: rgba(8, 4, 15, 0.84);
+      border: 1px solid rgba(242, 207, 120, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px 10px 38px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Portrait Art Switcher */
-    .art-switcher {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 4;
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(242, 207, 120, 0.18);
+    }
+
+    .filter-select {
+      background: rgba(8, 4, 15, 0.84);
+      border: 1px solid rgba(242, 207, 120, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guide-toggle-btn {
       display: inline-flex;
-      background: rgba(12, 8, 20, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(242, 207, 120, 0.42);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-    }
-
-    .art-switch-btn {
-      border: none;
-      background: transparent;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(242, 207, 120, 0.32);
+      background: rgba(16, 8, 28, 0.8);
       color: var(--text-muted);
       font-family: var(--font-body);
-      font-size: 0.72rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      padding: 5px 11px;
-      border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .art-switch-btn:hover {
+    .guide-toggle-btn.active {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.26), rgba(181, 101, 255, 0.22));
+      border-color: var(--gold-bright);
       color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(242, 207, 120, 0.22);
     }
 
-    .art-switch-btn.active {
-      background: linear-gradient(135deg, rgba(242, 207, 120, 0.28), rgba(224, 82, 99, 0.35));
-      color: var(--gold-bright);
-      box-shadow: 0 0 12px rgba(242, 207, 120, 0.25);
-    }
-
-    .portrait-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 3;
-      padding: 1.8rem 1.5rem 1.35rem;
-      background: linear-gradient(to top, rgba(9, 6, 16, 0.97) 24%, rgba(9, 6, 16, 0.68) 68%, transparent 100%);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    .character-info-title {
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-      margin-bottom: 4px;
-      line-height: 1.1;
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .mini-badge {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(108, 229, 200, 0.14);
-      border: 1px solid rgba(108, 229, 200, 0.38);
-      color: #d9fff5;
-      font-weight: 600;
-      backdrop-filter: blur(4px);
-    }
-
-    .mini-badge.gold {
-      background: rgba(242, 207, 120, 0.2);
-      border-color: rgba(242, 207, 120, 0.52);
-      color: var(--gold-bright);
-    }
-
-    /* Hero Summary & Highlights Panel */
-    .hero-summary-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .role-banner-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--border-radius-lg);
-      padding: 1.8rem 2.2rem;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .role-banner-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--gold-primary), var(--crimson-accent));
-    }
-
-    .role-banner-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.8rem;
-    }
-
-    .char-profile-title {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      line-height: 1.2;
-    }
-
-    .char-profile-desc {
-      font-size: 0.98rem;
+    .reset-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .char-profile-desc b {
-      color: #fff;
-    }
-
-    /* Key Numbers Grid */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 640px) {
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .metric-card {
-      background: rgba(20, 11, 24, 0.76);
-      border: 1px solid rgba(242, 207, 120, 0.24);
-      border-radius: var(--border-radius-md);
-      padding: 1.1rem 0.9rem;
-      text-align: center;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .metric-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-primary);
-      box-shadow: 0 8px 25px rgba(242, 207, 120, 0.2);
-      background: rgba(34, 17, 36, 0.88);
-    }
-
-    .metric-val {
-      font-family: var(--font-latin);
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-
-    .metric-val.jade {
-      color: var(--jade-accent);
-    }
-
-    .metric-val.crimson {
-      color: #ff94a2;
-    }
-
-    .metric-lbl {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    /* Section Separator */
-    .section-title-wrap {
-      text-align: center;
-      margin: 3rem 0 2rem;
-      position: relative;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 1.95rem;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .section-title::before,
-    .section-title::after {
-      content: '';
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary));
-    }
-
-    .section-title::after {
-      background: linear-gradient(90deg, var(--gold-primary), transparent);
-    }
-
-    @media (max-width: 640px) {
-      .section-title {
-        font-size: 1.45rem;
-        letter-spacing: 2px;
-      }
-      .section-title::before,
-      .section-title::after {
-        width: 28px;
-      }
-    }
-
-    /* Cards Layout Grid */
-    .content-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-
-    @media (max-width: 960px) {
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .skill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--border-radius-lg);
-      padding: 2rem;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.42);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(242, 207, 120, 0.72);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(224, 82, 99, 0.18);
-    }
-
-    .skill-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      opacity: 0.55;
-    }
-
-    .skill-card.span-full {
-      grid-column: 1 / -1;
-    }
-
-    .skill-layout-flex {
-      display: flex;
-      gap: 1.8rem;
-      align-items: flex-start;
-      height: 100%;
-    }
-
-    @media (max-width: 640px) {
-      .skill-layout-flex {
-        flex-direction: column;
-        gap: 1.2rem;
-        align-items: center;
-        text-align: center;
-      }
-    }
-
-    /* Skill Icon Golden & Sea-Jade Glowing Circular Frame */
-    .skill-icon-outer {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      min-width: 96px;
-      min-height: 96px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #ffe699, #d4982f 42%, #e05263 76%, #6ce5c8 100%);
-      box-shadow:
-        0 0 25px rgba(242, 207, 120, 0.38),
-        0 0 15px var(--jade-glow),
-        0 8px 20px rgba(0, 0, 0, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .skill-card:hover .skill-icon-outer {
-      transform: scale(1.06) rotate(3deg);
-      box-shadow:
-        0 0 35px rgba(242, 207, 120, 0.58),
-        0 0 25px rgba(108, 229, 200, 0.52),
-        0 10px 25px rgba(0, 0, 0, 0.85);
-    }
-
-    .skill-icon-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #0d0814;
-      border: 2px solid rgba(255, 230, 153, 0.78);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .skill-icon-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .skill-card:hover .skill-icon-img {
-      transform: scale(1.1);
-    }
-
-    /* Right Content Block of Skill Card */
-    .skill-content-block {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px dashed rgba(242, 207, 120, 0.22);
-    }
-
-    @media (max-width: 640px) {
-      .card-head {
-        flex-direction: column;
-        align-items: center;
-      }
-    }
-
-    .card-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .card-title {
-      font-family: var(--font-display);
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: 0.6px;
-      line-height: 1.15;
-    }
-
-    .card-category-badge {
-      font-size: 0.72rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    .badge-active {
-      background: rgba(224, 82, 99, 0.2);
-      border: 1px solid rgba(224, 82, 99, 0.52);
-      color: #ff9eab;
-    }
-
-    .badge-aura {
-      background: rgba(108, 229, 200, 0.15);
-      border: 1px solid rgba(108, 229, 200, 0.42);
-      color: #84f5da;
-    }
-
-    .badge-passive {
-      background: rgba(164, 132, 255, 0.2);
-      border: 1px solid rgba(164, 132, 255, 0.45);
-      color: #d3c2ff;
-    }
-
-    .badge-ult {
-      background: linear-gradient(90deg, rgba(242, 207, 120, 0.26), rgba(224, 82, 99, 0.26));
-      border: 1px solid var(--gold-primary);
-      color: var(--gold-bright);
-    }
-
-    .badge-relic {
-      background: rgba(255, 215, 0, 0.18);
-      border: 1px solid rgba(255, 215, 0, 0.5);
-      color: #ffe680;
-    }
-
-    .badge-verdict {
-      background: rgba(224, 82, 99, 0.18);
-      border: 1px solid rgba(224, 82, 99, 0.48);
-      color: #ffa6b2;
-    }
-
-    /* Exact Verbatim Text Display */
-    .exact-quote-box {
-      background: rgba(11, 7, 16, 0.58);
-      border-left: 3px solid var(--gold-primary);
-      border-radius: 0 10px 10px 0;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1.2rem;
-      font-size: 0.96rem;
-      line-height: 1.7;
-      color: #f4ebe4;
-      position: relative;
-      text-align: left;
-    }
-
-    .relic-paragraphs-container {
-      display: flex;
-      flex-direction: column;
-      gap: 1.05rem;
-      margin-bottom: 1.4rem;
-      text-align: left;
-    }
-
-    .relic-paragraph-item {
-      background: rgba(15, 9, 22, 0.68);
-      border-left: 3px solid #ffd700;
-      border-radius: 0 10px 10px 0;
-      padding: 1.15rem 2.2rem 1.15rem 1.4rem;
-      font-size: 0.96rem;
-      line-height: 1.75;
-      color: #f9f2ec;
-      transition: background 0.2s ease, border-left-color 0.2s ease;
-      position: relative;
-    }
-
-    .relic-paragraph-item:hover {
-      background: rgba(28, 14, 34, 0.85);
-      border-left-color: var(--gold-bright);
-    }
-
-    .relic-paragraph-item::before {
-      content: '✦';
-      position: absolute;
-      top: 1.15rem;
-      right: 1.1rem;
-      font-size: 0.85rem;
-      color: rgba(242, 207, 120, 0.38);
-    }
-
-    .exact-quote-box.verdict-quote {
-      border-left-color: var(--crimson-accent);
-      background: rgba(28, 10, 18, 0.62);
-      font-size: 0.98rem;
-      line-height: 1.75;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .verdict-lead {
-      color: var(--gold-bright);
-      font-weight: 700;
-      font-size: 1.04rem;
-    }
-
-    .quote-label {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--gold-dark);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    /* Stat Chips */
-    .skill-highlights-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 0.8rem;
-    }
-
-    @media (max-width: 640px) {
-      .skill-highlights-row {
-        justify-content: center;
-      }
-    }
-
-    .chip-stat {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(242, 207, 120, 0.08);
-      border: 1px solid rgba(242, 207, 120, 0.26);
-      color: var(--gold-bright);
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .chip-stat.glow {
-      background: rgba(108, 229, 200, 0.12);
-      border-color: rgba(108, 229, 200, 0.36);
-      color: #bff9ea;
-    }
-
-    /* Verdict Analysis Split */
-    .verdict-analysis-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
-      margin-top: 1.2rem;
-    }
-
-    @media (max-width: 640px) {
-      .verdict-analysis-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .verdict-box {
-      border-radius: 10px;
-      padding: 1.15rem 1.25rem;
-      background: rgba(14, 8, 20, 0.72);
-    }
-
-    .verdict-box.pro {
-      border: 1px solid rgba(108, 229, 200, 0.32);
-    }
-
-    .verdict-box.con {
-      border: 1px solid rgba(224, 82, 99, 0.34);
-    }
-
-    .verdict-box-h {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 0.55rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .verdict-box.pro .verdict-box-h {
-      color: var(--jade-accent);
-    }
-
-    .verdict-box.con .verdict-box-h {
-      color: #ff94a2;
-    }
-
-    .verdict-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Optional Collapsible DB Reference Drawer */
-    .db-drawer {
-      margin-top: 2rem;
-      background: rgba(18, 10, 24, 0.72);
-      border: 1px solid rgba(242, 207, 120, 0.28);
-      border-radius: var(--border-radius-lg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      overflow: hidden;
-    }
-
-    .db-drawer-summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 1.15rem 1.6rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.4px;
-      user-select: none;
-      transition: background 0.2s ease;
-    }
-
-    .db-drawer-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .db-drawer-summary:hover {
-      background: rgba(242, 207, 120, 0.06);
-    }
-
-    .db-drawer-chevron {
-      font-size: 0.85rem;
-      color: var(--gold-primary);
-      transition: transform 0.25s ease;
-    }
-
-    .db-drawer[open] .db-drawer-chevron {
-      transform: rotate(180deg);
-    }
-
-    .db-drawer-body {
-      padding: 0 1.6rem 1.6rem;
-      border-top: 1px dashed rgba(242, 207, 120, 0.2);
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1.5rem;
-      padding-top: 1.3rem;
-    }
-
-    @media (max-width: 900px) {
-      .db-drawer-body {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .db-subhead {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 0.75rem;
-    }
-
-    .db-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    .db-table th,
-    .db-table td {
-      text-align: left;
-      padding: 0.55rem 0.6rem;
-      border-bottom: 1px solid rgba(242, 207, 120, 0.12);
-      vertical-align: top;
-    }
-
-    .db-table th {
-      color: var(--gold-primary);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .db-table td {
-      color: var(--text-muted);
-    }
-
-    .db-table td b {
-      color: var(--text-main);
-    }
-
-    .db-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.65rem;
-    }
-
-    .db-stat-pill {
-      background: rgba(11, 7, 16, 0.65);
-      border: 1px solid rgba(242, 207, 120, 0.18);
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .db-stat-name {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-    }
-
-    .db-stat-val {
-      font-family: var(--font-latin);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .db-stat-rank {
       font-family: var(--font-body);
-      font-size: 0.72rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--jade-accent);
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .db-ratings-row {
-      margin-top: 0.9rem;
+    .reset-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .filter-group-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 0.45rem;
     }
 
-    .db-role-chip {
+    .filter-group-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      min-width: 82px;
+      margin-right: 4px;
+    }
+
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(242, 207, 120, 0.1);
-      border: 1px solid rgba(242, 207, 120, 0.25);
+      border: 1px solid rgba(242, 207, 120, 0.22);
+      background: rgba(11, 6, 20, 0.72);
+      color: var(--text-muted);
+      font-family: var(--font-body);
       font-size: 0.78rem;
-      color: var(--text-main);
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .db-role-chip img {
-      width: 16px;
-      height: 16px;
+    .pill-btn:hover {
+      border-color: rgba(242, 207, 120, 0.55);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.26), rgba(181, 101, 255, 0.24));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(242, 207, 120, 0.2);
+    }
+
+    .pill-btn img {
+      width: 17px;
+      height: 17px;
       object-fit: contain;
     }
 
-    /* Footer Note */
-    .footer {
-      text-align: center;
-      margin-top: 4.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(242, 207, 120, 0.15);
-      color: var(--text-muted);
+    /* Deck Grid */
+    .deck-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
       font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    /* =========================================================
-       PRINT OPTIMIZATIONS (Скачать гайд / PDF)
-       ========================================================= */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #1a1a1a !important;
-        padding-top: 0 !important;
+    .deck-status-bar b {
+      color: var(--gold-bright);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 1.65rem;
+    }
+
+    @media (max-width: 540px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.95rem;
       }
-      .top-nav,
-      .bg-layer,
-      .bg-vignette,
-      #particles-canvas,
-      .art-switcher,
-      .db-drawer:not([open]) {
-        display: none !important;
+    }
+
+    /* 3D Playing Card */
+    .playing-card {
+      position: relative;
+      aspect-ratio: 5 / 7.3;
+      perspective: 1200px;
+      cursor: pointer;
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 18ms);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
       }
-      .container {
-        max-width: 100% !important;
-        padding: 0.5cm !important;
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
-      .hero-title {
-        color: #111 !important;
-        -webkit-text-fill-color: #111 !important;
-        filter: none !important;
+    }
+
+    /* Suit Color Palettes */
+    .playing-card[data-faction="diamonds"] {
+      --suit-color: #f2cf78;
+      --suit-glow: rgba(242, 207, 120, 0.42);
+      --suit-bg: rgba(44, 29, 12, 0.88);
+    }
+    .playing-card[data-faction="clubs"] {
+      --suit-color: #56efc6;
+      --suit-glow: rgba(86, 239, 198, 0.38);
+      --suit-bg: rgba(11, 34, 30, 0.88);
+    }
+    .playing-card[data-faction="hearts"] {
+      --suit-color: #ff6b81;
+      --suit-glow: rgba(255, 107, 129, 0.4);
+      --suit-bg: rgba(44, 14, 22, 0.88);
+    }
+    .playing-card[data-faction="spades"] {
+      --suit-color: #70b5ff;
+      --suit-glow: rgba(112, 181, 255, 0.38);
+      --suit-bg: rgba(13, 25, 44, 0.88);
+    }
+    .playing-card[data-faction="starglint"] {
+      --suit-color: #c78dff;
+      --suit-glow: rgba(199, 141, 255, 0.42);
+      --suit-bg: rgba(30, 14, 48, 0.88);
+    }
+
+    /* IMPORTANT: Do NOT set overflow:hidden on .card-inner (flattens 3D preserve-3d in browsers) */
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    @media (hover: hover) {
+      .playing-card:hover .card-inner,
+      .playing-card:focus-within .card-inner {
+        transform: rotateY(180deg) translateY(-6px);
       }
-      .hero-badge-item,
-      .role-banner-card,
-      .metric-card,
-      .skill-card,
-      .exact-quote-box,
-      .relic-paragraph-item,
-      .verdict-box,
-      .db-drawer {
-        background: #fbfbfb !important;
-        border: 1px solid #ccc !important;
-        color: #222 !important;
-        box-shadow: none !important;
-        page-break-inside: avoid;
-      }
-      .card-title,
-      .char-profile-title,
-      .section-title,
-      .verdict-lead,
-      .hero-badge-text,
-      .db-subhead {
-        color: #111 !important;
-      }
-      .exact-quote-box,
-      .relic-paragraph-item,
-      .char-profile-desc,
-      .char-profile-desc b,
-      .verdict-list,
-      .metric-lbl,
-      .db-table td {
-        color: #111 !important;
-      }
-      .skill-card {
-        margin-bottom: 1rem !important;
-      }
-      .chip-stat,
-      .mini-badge {
-        border: 1px solid #888 !important;
-        color: #222 !important;
-        background: #eee !important;
-      }
-      .metric-val {
-        color: #222 !important;
-      }
-      .portrait-caption {
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent) !important;
-      }
+    }
+
+    .playing-card.is-flipped .card-inner {
+      transform: rotateY(180deg) translateY(-4px);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1.5px solid color-mix(in srgb, var(--suit-color) 52%, transparent);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 0, 0, 0.4);
+      transition: box-shadow 0.4s ease;
+    }
+
+    .playing-card:hover .card-face {
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.78), 0 0 28px var(--suit-glow);
+    }
+
+    /* FRONT FACE */
+    .card-front {
+      background: radial-gradient(circle at 50% 35%, var(--suit-bg) 0%, #0b0614 82%);
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    /* Subtle foil shimmer sweep */
+    .card-front::before {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.14) 50%, transparent 62%);
+      transform: translateX(-65%) rotate(12deg);
+      transition: transform 0.85s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .playing-card:hover .card-front::before {
+      transform: translateX(65%) rotate(12deg);
+    }
+
+    .card-inner-frame {
+      position: relative;
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--suit-color) 35%, rgba(255, 255, 255, 0.12));
+      background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--suit-color) 18%, #12091c), #090510 75%);
+    }
+
+    .card-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .corner-index {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: rgba(8, 5, 14, 0.74);
+      backdrop-filter: blur(6px);
+      border: 1px solid color-mix(in srgb, var(--suit-color) 40%, transparent);
+      color: var(--suit-color);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .corner-index.top-left {
+      top: 7px;
+      left: 7px;
+    }
+
+    .corner-index.bottom-right {
+      bottom: 42px;
+      right: 7px;
+      transform: rotate(180deg);
+    }
+
+    .corner-rank {
+      font-family: var(--font-latin);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .corner-suit {
+      font-size: 0.85rem;
+      margin-top: 1px;
+    }
+
+    .card-top-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .card-top-badge.is-guide {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.92), rgba(212, 152, 47, 0.92));
+      color: #130b1c;
+      box-shadow: 0 0 14px rgba(242, 207, 120, 0.6);
+    }
+
+    .card-top-badge.is-tier {
+      background: rgba(10, 6, 18, 0.8);
+      border: 1px solid color-mix(in srgb, var(--suit-color) 48%, transparent);
+      color: var(--suit-color);
+    }
+
+    .card-nameplate {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 26px 10px 8px;
+      background: linear-gradient(to top, rgba(7, 4, 14, 0.98) 28%, rgba(7, 4, 14, 0.76) 70%, transparent 100%);
+      text-align: center;
+    }
+
+    .card-name-ru {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.08;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .card-name-en {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    /* BACK FACE */
+    .card-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--suit-color) 18%, transparent), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(242, 207, 120, 0.045) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(-45deg, rgba(242, 207, 120, 0.045) 0 1px, transparent 1px 16px),
+        linear-gradient(165deg, #160c24 0%, #090510 100%);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-back-inner {
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--suit-color) 42%, rgba(242, 207, 120, 0.25));
+      background: rgba(9, 5, 16, 0.72);
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .back-suit-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .back-icon-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      padding: 5px;
+      background: rgba(16, 10, 26, 0.92);
+      border: 1.5px solid color-mix(in srgb, var(--suit-color) 65%, transparent);
+      box-shadow: 0 0 14px var(--suit-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-icon-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .back-suit-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--suit-color);
+      line-height: 1.15;
+    }
+
+    .back-hero-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .back-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .back-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-muted);
+    }
+
+    .back-pill.gold {
+      background: rgba(242, 207, 120, 0.15);
+      border-color: rgba(242, 207, 120, 0.42);
+      color: var(--gold-bright);
+    }
+
+    .back-teaser {
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: auto 0;
+    }
+
+    .back-actions {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .back-cta {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--suit-color) 85%, #fff), var(--suit-color));
+      color: #0b0614;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .back-edit-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(242, 207, 120, 0.45);
+      background: rgba(20, 11, 32, 0.88);
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .back-edit-btn:hover {
+      background: rgba(242, 207, 120, 0.22);
+    }
+
+    @media (max-width: 540px) {
+      .card-front { padding: 6px; }
+      .card-back { padding: 7px; }
+      .card-back-inner { padding: 8px 7px; gap: 4px; justify-content: space-between; }
+      .corner-index { padding: 3px 5px; }
+      .corner-rank { font-size: 0.8rem; }
+      .corner-index.bottom-right { bottom: 36px; }
+      .card-name-ru { font-size: 1.05rem; }
+      .back-icon-ring { width: 28px; height: 28px; padding: 4px; }
+      .back-suit-title { font-size: 0.96rem; }
+      .back-hero-name { font-size: 0.78rem; }
+      .back-meta-pills .back-pill:nth-child(n+3) { display: none; }
+      .back-teaser { display: none; }
+      .back-cta { padding: 6px 8px; font-size: 0.7rem; }
+      .back-edit-btn { padding: 6px 8px; font-size: 0.7rem; }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-radius: 20px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--gold-border);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(242, 207, 120, 0.16);
+      color: var(--text-muted);
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-layer" id="bgLayer"></div>
-  <div class="bg-vignette"></div>
+  <div class="bg-ambient"></div>
+  <div class="bg-felt"></div>
   <canvas id="particles-canvas"></canvas>
 
-  <nav class="top-nav" aria-label="Панель навигации">
-    <button class="nav-btn" id="heroesBtn" title="Вернуться к списку героев" onclick="window.history.length > 1 ? window.history.back() : window.scrollTo({top: 0, behavior: 'smooth'})">
-      <span class="nav-btn-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"></path>
-        </svg>
-      </span>
-      <span>Герои</span>
-    </button>
-
-    <div class="nav-center-decor" aria-hidden="true">
-      <span>✦</span>
-      <span>•</span>
+  <nav class="top-nav" aria-label="Навигация">
+    <a class="nav-brand" href="./">
+      <span class="nav-suits">♠ ♥ ♦ ♣</span>
       <span>База Знаний</span>
-      <span>•</span>
-      <span>✦</span>
-    </div>
+    </a>
 
-    <button class="nav-btn nav-btn-download" id="downloadGuideBtn" title="Распечатать или сохранить гайд в PDF" onclick="window.print()">
-      <span class="nav-btn-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path>
-        </svg>
-      </span>
-      <span>Скачать гайд</span>
-    </button>
+    <div class="nav-right">
+      <span class="nav-count-pill" id="navCountPill">Загрузка...</span>
+      <button type="button" class="nav-btn" id="openAdminBtn">✏️ Админка</button>
+    </div>
   </nav>
 
-  <div class="container">
-
-    <header class="hero-header">
-      <h1 class="hero-title">Мацзу</h1>
-
-      <div class="hero-badges-row">
-        <div class="hero-badge-item">
-          <img src="assets/icon-support.webp" alt="Иконка: Саппорт" class="hero-badge-icon">
-          <span class="hero-badge-text">Саппорт</span>
-        </div>
-
-        <div class="hero-badge-item">
-          <img src="assets/icon-bubi.webp" alt="Иконка: Буби" class="hero-badge-icon">
-          <span class="hero-badge-text">Буби</span>
-        </div>
-      </div>
+  <main class="container">
+    <header class="hub-header">
+      <div class="hub-kicker">✦ Motto Immortal · Игровой каталог ✦</div>
+      <h1 class="hub-title">Колода Героев</h1>
+      <p class="hub-subtitle">Наведите на игральную карту (или нажмите на телефоне), чтобы перевернуть её, узнать масть и роль персонажа и перейти к подробному гайду.</p>
     </header>
 
-    <section class="hero-showcase">
-
-      <div class="portrait-wrap">
-        <div class="portrait-frame-inner">
-          <div class="art-switcher" role="group" aria-label="Выбор изображения героя">
-            <button type="button" class="art-switch-btn active" data-art="art">Арт</button>
-            <button type="button" class="art-switch-btn" data-art="official">В игре</button>
-          </div>
-
-          <img src="assets/mazu-art.jpg" alt="Мацзу — Саппорт фракции Буби" class="portrait-img" id="heroPortraitImg">
-
-          <div class="frame-overlay" aria-hidden="true">
-            <svg viewBox="0 0 400 340" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="goldFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ffe699" stop-opacity="0.85"></stop>
-                  <stop offset="50%" stop-color="#f2cf78" stop-opacity="0.35"></stop>
-                  <stop offset="100%" stop-color="#e05263" stop-opacity="0.65"></stop>
-                </linearGradient>
-              </defs>
-              <rect x="8" y="8" width="384" height="324" rx="14" fill="none" stroke="url(#goldFrameGrad)" stroke-width="1.5"></rect>
-              <rect x="14" y="14" width="372" height="312" rx="10" fill="none" stroke="rgba(242,207,120,0.22)" stroke-width="0.9"></rect>
-              <path d="M14 42 L14 14 L42 14 M22 30 L22 22 L30 22" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
-              <path d="M358 14 L386 14 L386 42 M370 22 L378 22 L378 30" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
-              <path d="M14 298 L14 326 L42 326 M22 310 L22 318 L30 318" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
-              <path d="M358 326 L386 326 L386 298 M370 318 L378 318 L378 310" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
-            </svg>
-          </div>
-
-          <div class="portrait-caption">
-            <div>
-              <div class="character-info-title">Мацзу</div>
-              <div class="tag-cloud">
-                <span class="mini-badge gold">Саппорт</span>
-                <span class="mini-badge gold">Буби</span>
-                <span class="mini-badge">Масс-щиты</span>
-                <span class="mini-badge">Отложенный урон</span>
-                <span class="mini-badge">Залив энергии</span>
-                <span class="mini-badge">Бафф атаки</span>
-                <span class="mini-badge">Лечение</span>
-              </div>
-            </div>
-          </div>
+    <section class="filter-panel" aria-label="Фильтры героев">
+      <div class="filter-top-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Поиск по имени (Мацзу, Яоцзи, Zeus) или тегу...">
         </div>
+
+        <select id="tierSelect" class="filter-select" aria-label="Фильтр по тиру">
+          <option value="">Все тиры</option>
+          <option value="S+">Тир S+</option>
+          <option value="S">Тир S</option>
+          <option value="A">Тир A</option>
+          <option value="B">Тир B</option>
+          <option value="C">Тир C</option>
+        </select>
+
+        <select id="sortSelect" class="filter-select" aria-label="Сортировка">
+          <option value="guide">Сначала с гайдом</option>
+          <option value="tier">По тиру</option>
+          <option value="rarity">По редкости</option>
+          <option value="name">По имени (А–Я)</option>
+        </select>
+
+        <button type="button" class="guide-toggle-btn" id="onlyGuidesBtn">✦ Только с полным гайдом</button>
+        <button type="button" class="reset-btn" id="resetFiltersBtn">Сбросить</button>
       </div>
 
-      <div class="hero-summary-panel">
-
-        <div class="role-banner-card">
-          <div class="role-banner-header">
-            <div class="char-profile-title">
-              <span>🌊</span> Роль и Стратегическое Назначение
-            </div>
-            <span class="mini-badge gold">PvE A · Релик +20</span>
-          </div>
-          <p class="char-profile-desc">
-            <b>Мацзу</b> — саппорт, чья ключевая механика — управление таймингом входящего урона. Ульта укрывает весь отряд щитом и растягивает часть удара во времени, Скил 3 вытаскивает просевших союзников, а Скил 1 и Релик ускоряют старт боя энергией и баффом атаки.
-          </p>
+      <div class="filter-groups">
+        <div class="filter-group-row" data-filter-group="faction">
+          <span class="filter-group-label">Масть</span>
+          <button type="button" class="pill-btn active" data-val="">Все</button>
+          <button type="button" class="pill-btn" data-val="diamonds"><img src="assets/icons/factions/diamonds.webp" alt="">♦ Буби</button>
+          <button type="button" class="pill-btn" data-val="clubs"><img src="assets/icons/factions/clubs.webp" alt="">♣ Трефы</button>
+          <button type="button" class="pill-btn" data-val="hearts"><img src="assets/icons/factions/hearts.webp" alt="">♥ Черви</button>
+          <button type="button" class="pill-btn" data-val="spades"><img src="assets/icons/factions/spades.webp" alt="">♠ Пики</button>
+          <button type="button" class="pill-btn" data-val="starglint"><img src="assets/icons/factions/starglint.webp" alt="">✦ Звёздный</button>
         </div>
 
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-val">500%</div>
-            <div class="metric-lbl">Щит всем (от АТК)</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-val jade">50%</div>
-            <div class="metric-lbl">Отложенный урон (7с)</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-val crimson">+200%</div>
-            <div class="metric-lbl">Энергии при входе (Релик)</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-val">+60%</div>
-            <div class="metric-lbl">Атаки со Свящ. печатей</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-val jade">250%</div>
-            <div class="metric-lbl">Хил от АТК + 25% потер. HP</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-val crimson">-20%</div>
-            <div class="metric-lbl">Урона за союзника</div>
-          </div>
+        <div class="filter-group-row" data-filter-group="class">
+          <span class="filter-group-label">Класс</span>
+          <button type="button" class="pill-btn active" data-val="">Все</button>
+          <button type="button" class="pill-btn" data-val="tank"><img src="assets/icons/classes/tank.webp" alt="">Танк</button>
+          <button type="button" class="pill-btn" data-val="warrior"><img src="assets/icons/classes/warrior.webp" alt="">Воин</button>
+          <button type="button" class="pill-btn" data-val="archer"><img src="assets/icons/classes/archer.webp" alt="">Стрелок</button>
+          <button type="button" class="pill-btn" data-val="mage"><img src="assets/icons/classes/mage.webp" alt="">Маг</button>
+          <button type="button" class="pill-btn" data-val="support"><img src="assets/icons/classes/support.webp" alt="">Саппорт</button>
+          <button type="button" class="pill-btn" data-val="assassin"><img src="assets/icons/classes/assassin.webp" alt="">Ассасин</button>
         </div>
 
+        <div class="filter-group-row" data-filter-group="rarity">
+          <span class="filter-group-label">Редкость</span>
+          <button type="button" class="pill-btn active" data-val="">Все</button>
+          <button type="button" class="pill-btn" data-val="legendary">Легендарный (A)</button>
+          <button type="button" class="pill-btn" data-val="epic">Эпический (K)</button>
+          <button type="button" class="pill-btn" data-val="common">Обычный (J)</button>
+        </div>
       </div>
     </section>
 
-    <div class="section-title-wrap">
-      <h2 class="section-title">Способности и Аналитика</h2>
+    <div class="deck-status-bar">
+      <div id="deckCounterText">Показано: <b>0</b> персонажей</div>
+      <div>Нажмите на любую карту для перехода к герою · ✏️ доступно редактирование текстов</div>
     </div>
 
-    <div class="content-grid" id="skillsGrid">
-
-      <!-- Скил 1 -->
-      <article class="skill-card">
-        <div class="skill-layout-flex">
-          <div class="skill-icon-outer" title="Иконка: Скил 1">
-            <div class="skill-icon-inner">
-              <img src="assets/skill-1.webp" alt="Иконка: Скил 1" class="skill-icon-img">
-            </div>
-          </div>
-
-          <div class="skill-content-block">
-            <div class="card-head">
-              <div class="card-title-group">
-                <h3 class="card-title">Скил 1</h3>
-                <div class="quote-label">Лунные и Священные Печати • Старт Боя</div>
-              </div>
-              <span class="card-category-badge badge-aura">Стартовый / Пассивный</span>
-            </div>
-
-            <div class="exact-quote-box">
-              При вступлении в бой все союзные юниты один раз применяют лунные печати. Если при этом применяются Священные печати, они получают 100 ед. энергии и бонус к атаке в размере 60%.
-            </div>
-
-            <div class="skill-highlights-row">
-              <span class="chip-stat">🌙 При вступлении в бой</span>
-              <span class="chip-stat glow">⚡ +100 энергии (Священные печати)</span>
-              <span class="chip-stat">⚔️ +60% к атаке (Священные печати)</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Скил 2 -->
-      <article class="skill-card">
-        <div class="skill-layout-flex">
-          <div class="skill-icon-outer" title="Иконка: Скил 2">
-            <div class="skill-icon-inner">
-              <img src="assets/skill-2.webp" alt="Иконка: Скил 2" class="skill-icon-img">
-            </div>
-          </div>
-
-          <div class="skill-content-block">
-            <div class="card-head">
-              <div class="card-title-group">
-                <h3 class="card-title">Скил 2</h3>
-                <div class="quote-label">Снижение Урона &amp; Разгон Энергии</div>
-              </div>
-              <span class="card-category-badge badge-passive">Пассивный скилл</span>
-            </div>
-
-            <div class="exact-quote-box">
-              За каждого выжившего союзника Мацзу получает на 20% меньше урона, а её восстановление энергии со временем увеличивается на 10%.
-            </div>
-
-            <div class="skill-highlights-row">
-              <span class="chip-stat">🛡️ -20% урона за союзника</span>
-              <span class="chip-stat glow">⚡ +10% реген энергии за союзника</span>
-              <span class="chip-stat">✨ Сильнее при живом отряде</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Скил 3 -->
-      <article class="skill-card">
-        <div class="skill-layout-flex">
-          <div class="skill-icon-outer" title="Иконка: Скил 3">
-            <div class="skill-icon-inner">
-              <img src="assets/skill-3.webp" alt="Иконка: Скил 3" class="skill-icon-img">
-            </div>
-          </div>
-
-          <div class="skill-content-block">
-            <div class="card-head">
-              <div class="card-title-group">
-                <h3 class="card-title">Скил 3</h3>
-                <div class="quote-label">Точечное Исцеление Ослабленных</div>
-              </div>
-              <span class="card-category-badge badge-active">Активный скилл</span>
-            </div>
-
-            <div class="exact-quote-box">
-              Мацзу лечит самого ослабленного союзника на объём здоровья, равный 250% от атаки плюс 25% от потерянного здоровья. На максимальном уровне скила этот эффект распространяется на 1-го дополнительного союзника.
-            </div>
-
-            <div class="skill-highlights-row">
-              <span class="chip-stat glow">💚 250% от АТК + 25% потерянного HP</span>
-              <span class="chip-stat">🎯 Самый ослабленный союзник</span>
-              <span class="chip-stat">👥 Макс. ур.: +1 доп. цель</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Ульта -->
-      <article class="skill-card">
-        <div class="skill-layout-flex">
-          <div class="skill-icon-outer" title="Иконка: Ульта">
-            <div class="skill-icon-inner">
-              <img src="assets/skill-ult.webp" alt="Иконка: Ульта" class="skill-icon-img">
-            </div>
-          </div>
-
-          <div class="skill-content-block">
-            <div class="card-head">
-              <div class="card-title-group">
-                <h3 class="card-title">Ульта</h3>
-                <div class="quote-label">Массовый Щит &amp; Отложенный Урон</div>
-              </div>
-              <span class="card-category-badge badge-ult">Абсолютное умение</span>
-            </div>
-
-            <div class="exact-quote-box">
-              Мацзу даёт всем союзникам щит в размере 500% от атаки. В течение следующих 8 секунд 40% получаемого ими урона откладывается и наносится постепенно в течение 5 сек.
-            </div>
-
-            <div class="skill-highlights-row">
-              <span class="chip-stat">🛡️ Масс-щит: 500% от атаки</span>
-              <span class="chip-stat glow">⏳ 40% урона откладывается (8 сек)</span>
-              <span class="chip-stat">🌊 Растягивается на 5 секунд</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Релик -->
-      <article class="skill-card span-full">
-        <div class="skill-layout-flex">
-          <div class="skill-icon-outer" title="Иконка: Релик">
-            <div class="skill-icon-inner">
-              <img src="assets/skill-relic.webp" alt="Иконка: Релик" class="skill-icon-img">
-            </div>
-          </div>
-
-          <div class="skill-content-block">
-            <div class="card-head">
-              <div class="card-title-group">
-                <h3 class="card-title">Релик</h3>
-                <div class="quote-label">Усиление Ульты, Бафф Атаки &amp; Мгновенный Старт</div>
-              </div>
-              <span class="card-category-badge badge-relic">Реликвия</span>
-            </div>
-
-            <div class="relic-paragraphs-container">
-              <div class="relic-paragraph-item">
-                При применении Ульты повышает атаку всех союзников на 30% на 8 секунд, а также 50% получаемого ими урона откладывается и наносится постепенно в течение 7 секунд.
-              </div>
-              <div class="relic-paragraph-item">
-                Кроме того, при входе в бой Мацзу получает 200% энергии.
-              </div>
-            </div>
-
-            <div class="skill-highlights-row">
-              <span class="chip-stat">⚔️ +30% атаки всем (8 сек)</span>
-              <span class="chip-stat glow">⏳ 50% урона за 7 сек (Релик +30)</span>
-              <span class="chip-stat">⚡ +200% энергии на старте (Релик +20)</span>
-              <span class="chip-stat glow">⭐ Рекомендуемый порог: +20</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Вывод -->
-      <article class="skill-card span-full">
-        <div class="card-head">
-          <div class="card-title-group">
-            <h3 class="card-title">Вывод</h3>
-            <div class="quote-label">Оценка Полезности, Мета &amp; Стратегия</div>
-          </div>
-          <span class="card-category-badge badge-verdict">Вердикт</span>
-        </div>
-
-        <div class="exact-quote-box verdict-quote">
-          <p class="verdict-lead">Мацзу не спасает от взрывного урона. Она делает так, что у команды появляется время этот урон пережить.</p>
-          <p>Её геймплей — это управление таймингом входящего урона. Ульта закрывает щитом весь отряд и растягивает часть удара во времени, чтобы он не приходил весь сразу. Скил 3 вытаскивает союзников с низкого здоровья, а Скил 1 даёт энергию на старте боя и прибавку к атаке. Реликвия усиливает ту же идею: временный бафф атаки команде и более частое использование Ульты.</p>
-          <p>Работает ли Мацзу, зависит от команды. Щиты и лечение перекрывают отложенный урон. Энергия ускоряет следующие применения Ульты. Керри использует бафф атаки, чтобы не отпускать врага.</p>
-          <p>Поэтому брать её стоит тогда, когда команда наносит много урона, но часто погибает. Если же команда и так не умирает, Мацзу почти ничего не даст — её сила в защите, а не в уроне, и нехватку урона она не решит. Коротко говоря, Мацзу нужна там, где команда сильная, но гибнет; если выживаемость и так в порядке — пользы от неё будет мало.</p>
-        </div>
-
-        <div class="verdict-analysis-grid">
-          <div class="verdict-box pro">
-            <div class="verdict-box-h"><span>✦</span> Сильные стороны</div>
-            <ul class="verdict-list">
-              <li>• Смягчает пиковый урон: щит 500% от АТК всей пати и растягивание 40–50% урона на 5–7 секунд.</li>
-              <li>• Мощный стартовый разгон: +200% энергии с Релика +20 и бафф +60% атаки / +100 энергии со Священных печатей.</li>
-              <li>• Уверенно держит просевшие цели (+250% АТК и 25% потерянного HP) и сама получает меньше урона, пока союзники живы.</li>
-            </ul>
-          </div>
-
-          <div class="verdict-box con">
-            <div class="verdict-box-h"><span>✖</span> Ограничения и слабости</div>
-            <ul class="verdict-list">
-              <li>• Не закрывает нехватку собственного ДПС команды — её ценность раскрывается только при сильном керри.</li>
-              <li>• В отрядах, где выживаемость уже стабильна и без дополнительной защиты, слот Мацзу становится избыточным.</li>
-              <li>• Для раскрытия стартовой Ульты и полного потенциала требует прокачки Релика как минимум до +20.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- Collapsible Reference Drawer from motto-immortal-db.com -->
-    <details class="db-drawer">
-      <summary class="db-drawer-summary">
-        <span>📖 Справка из базы Motto Immortal DB (прокачка по уровням, статы и рейтинги)</span>
-        <span class="db-drawer-chevron">▼</span>
-      </summary>
-      <div class="db-drawer-body">
-        <div>
-          <h3 class="db-subhead">Названия (EN) и прогрессия по уровням</h3>
-          <table class="db-table">
-            <thead>
-              <tr>
-                <th>Слот</th>
-                <th>Оригинал (EN)</th>
-                <th>Прокачка по уровням</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>Скил 1</b></td>
-                <td>Moon Blocks Divination</td>
-                <td>База: +100 энергии и +45% АТК → <b>Lv.2:</b> 50% → <b>Lv.3:</b> 55% → <b>Lv.4:</b> 60% АТК</td>
-              </tr>
-              <tr>
-                <td><b>Скил 2</b></td>
-                <td>Holy Mother of Heaven</td>
-                <td>База: -10% урона и +5% регена → <b>Lv.2:</b> -15% → <b>Lv.3:</b> +10% регена → <b>Lv.4:</b> -20% урона</td>
-              </tr>
-              <tr>
-                <td><b>Скил 3</b></td>
-                <td>Thousand-Mile Tailwind</td>
-                <td>База: 200% АТК + 10% пот. HP → <b>Lv.2:</b> 250% АТК → <b>Lv.3:</b> +1 цель → <b>Lv.4:</b> 25% пот. HP</td>
-              </tr>
-              <tr>
-                <td><b>Ульта</b></td>
-                <td>Mercy's Wake</td>
-                <td>База: щит 200% АТК (40% за 5с) → <b>Lv.2:</b> 300% → <b>Lv.3:</b> 400% → <b>Lv.4:</b> 500% АТК</td>
-              </tr>
-              <tr>
-                <td><b>Релик</b></td>
-                <td>Merciful Salvation</td>
-                <td>База: +30% АТК на 8с → <b>+10:</b> 50% за 5с → <b>+20:</b> +200% энергии → <b>+30:</b> 50% за 7с</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div>
-          <h3 class="db-subhead">Статы (Divine V · Lv. 300) и Тир</h3>
-          <div class="db-stats-grid">
-            <div class="db-stat-pill">
-              <span class="db-stat-name">Might (Сила)</span>
-              <span class="db-stat-val">632,000 <span class="db-stat-rank">#13/81</span></span>
-            </div>
-            <div class="db-stat-pill">
-              <span class="db-stat-name">Health (Здоровье)</span>
-              <span class="db-stat-val">2,101,693 <span class="db-stat-rank">#42/81</span></span>
-            </div>
-            <div class="db-stat-pill">
-              <span class="db-stat-name">Attack (Атака)</span>
-              <span class="db-stat-val">213,824 <span class="db-stat-rank">#31/81</span></span>
-            </div>
-            <div class="db-stat-pill">
-              <span class="db-stat-name">Armor / M.Res</span>
-              <span class="db-stat-val">36,550 <span class="db-stat-rank">#48 / #46</span></span>
-            </div>
-            <div class="db-stat-pill">
-              <span class="db-stat-name">Dodge Rate</span>
-              <span class="db-stat-val">6% <span class="db-stat-rank">#10/41</span></span>
-            </div>
-            <div class="db-stat-pill">
-              <span class="db-stat-name">Crit / Crit Res</span>
-              <span class="db-stat-val">4% / 6% <span class="db-stat-rank">#49 / #15</span></span>
-            </div>
-          </div>
-
-          <div class="db-ratings-row">
-            <span class="db-role-chip"><img src="assets/icon-arcane.webp" alt="Arcane"> Роль: Arcane</span>
-            <span class="db-role-chip">Тир: A</span>
-            <span class="db-role-chip">PvE: A / A / A</span>
-            <span class="db-role-chip">PvP: B / B / B</span>
-            <span class="db-role-chip">Релик: мин. 20 / рек. 20</span>
-          </div>
-        </div>
-      </div>
-    </details>
+    <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
 
     <footer class="footer">
-      <p>Инфографика персонажа <b>Мацзу</b> • Буби Саппорт • База Знаний</p>
+      <p><b>Motto Immortal</b> • База Знаний и Колода Героев</p>
       <p style="margin-top: 5px; font-size: 0.78rem; opacity: 0.75;">Приятной игры!</p>
     </footer>
+  </main>
 
-  </div>
-
+  <script src="admin-bridge.js"></script>
   <script>
-    // Portrait art toggle (custom art vs official in-game render)
-    (function initPortraitSwitcher() {
-      const img = document.getElementById('heroPortraitImg');
-      const buttons = document.querySelectorAll('.art-switch-btn');
-      if (!img || !buttons.length) return;
+    (function () {
+      'use strict';
 
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const mode = btn.getAttribute('data-art');
-          buttons.forEach(b => b.classList.toggle('active', b === btn));
-          if (mode === 'official') {
-            img.src = 'assets/mazu-official.webp';
-            img.classList.add('mode-official');
-          } else {
-            img.src = 'assets/mazu-art.jpg';
-            img.classList.remove('mode-official');
+      const SUIT_SYMBOLS = {
+        diamonds: '♦',
+        clubs: '♣',
+        hearts: '♥',
+        spades: '♠',
+        starglint: '✦'
+      };
+
+      const RARITY_RANK = {
+        legendary: 'A',
+        epic: 'K',
+        common: 'J'
+      };
+
+      const TIER_WEIGHT = { 'S+': 6, 'S': 5, 'A': 4, 'B': 3, 'C': 2, 'D': 1, '': 0 };
+      const RARITY_WEIGHT = { legendary: 3, epic: 2, common: 1 };
+
+      const state = {
+        heroes: [],
+        search: '',
+        faction: '',
+        cls: '',
+        rarity: '',
+        tier: '',
+        onlyGuides: false,
+        sort: 'guide'
+      };
+
+      const grid = document.getElementById('cardsGrid');
+      const countPill = document.getElementById('navCountPill');
+      const counterText = document.getElementById('deckCounterText');
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyFilters() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.heroes.filter(h => {
+          if (state.faction && h.faction !== state.faction) return false;
+          if (state.cls && h.class !== state.cls) return false;
+          if (state.rarity && h.rarity !== state.rarity) return false;
+          if (state.tier && (h.tier || '') !== state.tier) return false;
+          if (state.onlyGuides && !h.hasGuide) return false;
+          if (q) {
+            const hay = [
+              h.nameRu,
+              h.nameEn,
+              h.slug,
+              h.factionRu,
+              h.classRu,
+              h.roleRu,
+              ...(h.tagsRu || []),
+              ...(h.tags || [])
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
           }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sort === 'guide') {
+            if (!!a.hasGuide !== !!b.hasGuide) return a.hasGuide ? -1 : 1;
+            const tw = (TIER_WEIGHT[b.tier || ''] || 0) - (TIER_WEIGHT[a.tier || ''] || 0);
+            if (tw !== 0) return tw;
+          } else if (state.sort === 'tier') {
+            const tw = (TIER_WEIGHT[b.tier || ''] || 0) - (TIER_WEIGHT[a.tier || ''] || 0);
+            if (tw !== 0) return tw;
+          } else if (state.sort === 'rarity') {
+            const rw = (RARITY_WEIGHT[b.rarity] || 0) - (RARITY_WEIGHT[a.rarity] || 0);
+            if (rw !== 0) return rw;
+          }
+          return (a.nameRu || a.nameEn).localeCompare(b.nameRu || b.nameEn, 'ru');
+        });
+
+        renderCards(list);
+      }
+
+      function renderCards(list) {
+        const guideCount = state.heroes.filter(h => h.hasGuide).length;
+        countPill.textContent = `${state.heroes.length} героев · ${guideCount} гайд${guideCount === 1 ? '' : guideCount < 5 ? 'а' : 'ов'}`;
+        counterText.innerHTML = `Показано: <b>${list.length}</b> из <b>${state.heroes.length}</b> персонажей`;
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <h3>Карты не найдены</h3>
+              <p>Попробуйте изменить фильтры или сбросить поисковый запрос.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const isTouch = window.matchMedia('(hover: none)').matches;
+
+        grid.innerHTML = list.map((h, idx) => {
+          const suitSym = SUIT_SYMBOLS[h.faction] || '✦';
+          const rankChar = RARITY_RANK[h.rarity] || 'K';
+          const topBadge = h.hasGuide
+            ? `<span class="card-top-badge is-guide">✦ ГАЙД</span>`
+            : (h.tier ? `<span class="card-top-badge is-tier">Тир ${esc(h.tier)}</span>` : '');
+          const enSub = h.nameRu && h.nameRu !== h.nameEn
+            ? `<div class="card-name-en">${esc(h.nameEn)}</div>`
+            : '';
+
+          const factionIcon = `assets/icons/factions/${esc(h.faction)}.webp`;
+          const classIcon = `assets/icons/classes/${esc(h.class)}.webp`;
+          const tagsHtml = (h.tagsRu || []).slice(0, 3).map(t => `<span class="back-pill">${esc(t)}</span>`).join('');
+          const teaser = h.teaser || `${h.factionRu} • ${h.classRu} (${h.roleRu})`;
+          const ctaText = h.hasGuide ? 'Открыть гайд →' : 'Превью героя →';
+
+          return `
+            <article class="playing-card" data-slug="${esc(h.slug)}" data-faction="${esc(h.faction)}" data-href="${esc(h.guideUrl)}" style="--i:${Math.min(idx, 24)}" tabindex="0" aria-label="${esc(h.nameRu)} — ${esc(h.factionRu)}, ${esc(h.classRu)}">
+              <div class="card-inner">
+                <div class="card-face card-front">
+                  <div class="card-inner-frame">
+                    <div class="corner-index top-left">
+                      <span class="corner-rank">${rankChar}</span>
+                      <span class="corner-suit">${suitSym}</span>
+                    </div>
+                    ${topBadge}
+                    <img class="card-art" src="${esc(h.cardArt)}" alt="${esc(h.nameRu)}" loading="${idx < 8 ? 'eager' : 'lazy'}" decoding="async">
+                    <div class="corner-index bottom-right">
+                      <span class="corner-rank">${rankChar}</span>
+                      <span class="corner-suit">${suitSym}</span>
+                    </div>
+                    <div class="card-nameplate">
+                      <div class="card-name-ru">${esc(h.nameRu || h.nameEn)}</div>
+                      ${enSub}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-face card-back">
+                  <div class="card-back-inner">
+                    <div class="back-suit-icons">
+                      <div class="back-icon-ring" title="${esc(h.factionRu)}"><img src="${factionIcon}" alt="${esc(h.factionRu)}"></div>
+                      <div class="back-icon-ring" title="${esc(h.classRu)}"><img src="${classIcon}" alt="${esc(h.classRu)}"></div>
+                    </div>
+                    <div class="back-suit-title">${esc(h.factionRu)} • ${esc(h.classRu)}</div>
+                    <div class="back-hero-name">${esc(h.nameRu || h.nameEn)}</div>
+                    <div class="back-meta-pills">
+                      <span class="back-pill gold">${esc(h.rarityRu)}</span>
+                      ${h.tier ? `<span class="back-pill gold">Тир ${esc(h.tier)}</span>` : ''}
+                      <span class="back-pill">${esc(h.roleRu)}</span>
+                      ${tagsHtml}
+                    </div>
+                    <p class="back-teaser">${esc(teaser)}</p>
+                    <div class="back-actions">
+                      <a class="back-cta" href="${esc(h.guideUrl)}">${ctaText}</a>
+                      <button type="button" class="back-edit-btn" data-edit-slug="${esc(h.slug)}" title="Редактировать тексты">✏️</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.playing-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.back-edit-btn');
+            if (editBtn) {
+              e.preventDefault();
+              e.stopPropagation();
+              window.MIAdmin.openDrawer(editBtn.getAttribute('data-edit-slug'));
+              return;
+            }
+            if (e.target.closest('.back-cta')) return; // natural link navigation
+
+            if (isTouch && !card.classList.contains('is-flipped')) {
+              e.preventDefault();
+              grid.querySelectorAll('.playing-card.is-flipped').forEach(c => c.classList.remove('is-flipped'));
+              card.classList.add('is-flipped');
+              return;
+            }
+            const href = card.getAttribute('data-href');
+            if (href) window.location.href = href;
+          });
+
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const href = card.getAttribute('data-href');
+              if (href) window.location.href = href;
+            }
+          });
+        });
+      }
+
+      // Wire Filter Controls
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('tierSelect').addEventListener('change', (e) => {
+        state.tier = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        applyFilters();
+      });
+
+      const onlyGuidesBtn = document.getElementById('onlyGuidesBtn');
+      onlyGuidesBtn.addEventListener('click', () => {
+        state.onlyGuides = !state.onlyGuides;
+        onlyGuidesBtn.classList.toggle('active', state.onlyGuides);
+        applyFilters();
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(row => {
+        const group = row.getAttribute('data-filter-group');
+        row.querySelectorAll('.pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            row.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const val = btn.getAttribute('data-val');
+            if (group === 'faction') state.faction = val;
+            else if (group === 'class') state.cls = val;
+            else if (group === 'rarity') state.rarity = val;
+            applyFilters();
+          });
         });
       });
-    })();
 
-    // Ambient floating glowing bokeh particles (gold, crimson, sea-jade)
-    (function initParticles() {
-      const canvas = document.getElementById('particles-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.search = '';
+        state.faction = '';
+        state.cls = '';
+        state.rarity = '';
+        state.tier = '';
+        state.onlyGuides = false;
+        state.sort = 'guide';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('tierSelect').value = '';
+        document.getElementById('sortSelect').value = 'guide';
+        onlyGuidesBtn.classList.remove('active');
+        document.querySelectorAll('[data-filter-group]').forEach(row => {
+          row.querySelectorAll('.pill-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+        });
+        applyFilters();
+      });
 
-      const colors = [
-        'rgba(242, 207, 120, ',
-        'rgba(255, 230, 153, ',
-        'rgba(224, 82, 99, ',
-        'rgba(108, 229, 200, '
-      ];
+      document.getElementById('openAdminBtn').addEventListener('click', () => {
+        window.MIAdmin.openDrawer('mazu');
+      });
 
-      let width = 0;
-      let height = 0;
-      const particles = [];
-      const count = 48;
+      window.MIAdmin.onUpdate((updatedHero) => {
+        if (!updatedHero) return;
+        const idx = state.heroes.findIndex(h => h.slug === updatedHero.slug);
+        if (idx !== -1) state.heroes[idx] = updatedHero;
+        applyFilters();
+      });
 
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-
-      function createParticle(randomY) {
-        return {
-          x: Math.random() * width,
-          y: randomY ? Math.random() * height : height + 10,
-          r: Math.random() * 2.4 + 0.8,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: -(Math.random() * 0.42 + 0.14),
-          alpha: Math.random() * 0.48 + 0.16,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        };
-      }
-
-      resize();
-      for (let i = 0; i < count; i++) {
-        particles.push(createParticle(true));
-      }
-
-      window.addEventListener('resize', resize);
-
-      function tick() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.y < -12 || p.x < -12 || p.x > width + 12) {
-            particles[i] = createParticle(false);
-            continue;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color + p.alpha + ')';
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = p.color + '0.6)';
-          ctx.fill();
+      (async function boot() {
+        try {
+          state.heroes = await window.MIAdmin.fetchHeroes();
+          applyFilters();
+        } catch (err) {
+          grid.innerHTML = `<div class="empty-state"><h3>Ошибка загрузки</h3><p>${esc(err.message)}</p></div>`;
         }
-        requestAnimationFrame(tick);
-      }
+      })();
 
-      tick();
+      // Ambient Particles
+      (function initParticles() {
+        const canvas = document.getElementById('particles-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const colors = [
+          'rgba(242, 207, 120, ',
+          'rgba(86, 239, 198, ',
+          'rgba(255, 107, 129, ',
+          'rgba(199, 141, 255, '
+        ];
+        let width = 0;
+        let height = 0;
+        const particles = [];
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+        function make(randY) {
+          return {
+            x: Math.random() * width,
+            y: randY ? Math.random() * height : height + 10,
+            r: Math.random() * 2.2 + 0.7,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -(Math.random() * 0.38 + 0.12),
+            alpha: Math.random() * 0.44 + 0.14,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          };
+        }
+        resize();
+        for (let i = 0; i < 42; i++) particles.push(make(true));
+        window.addEventListener('resize', resize);
+
+        function tick() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -12 || p.x < -12 || p.x > width + 12) {
+              particles[i] = make(false);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color + p.alpha + ')';
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      })();
     })();
   </script>
 </body>

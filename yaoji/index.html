@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Яоцзи — Трефы Саппорт | Полное Руководство</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060d0e;
+      --bg-card: rgba(11, 24, 26, 0.78);
+      --bg-card-hover: rgba(16, 35, 38, 0.9);
+      --gold-primary: #f2cf78;
+      --gold-bright: #ffe699;
+      --gold-dark: #c49234;
+      --gold-border: rgba(242, 207, 120, 0.36);
+      --jade-accent: #56efc6;
+      --jade-glow: rgba(86, 239, 198, 0.38);
+      --blossom-accent: #f09bb9;
+      --blossom-glow: rgba(240, 155, 185, 0.34);
+      --mist-violet: #b694ff;
+      --text-main: #f3faf8;
+      --text-muted: #b1cbc6;
+      --border-radius-lg: 20px;
+      --border-radius-md: 12px;
+      --font-display: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+      --font-latin: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      padding-top: 72px;
+    }
+
+    /* Ambient Background Image & Layers (100% local) */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("assets/bg-yaoji.jpg") center / cover no-repeat;
+      filter: brightness(0.42) contrast(1.12) saturate(1.15);
+      transform: scale(1.02);
+      transition: transform 0.8s ease-out;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(86, 239, 198, 0.1) 0%, rgba(240, 155, 185, 0.06) 32%, rgba(6, 13, 14, 0.8) 68%, #04090a 100%),
+        linear-gradient(to bottom, rgba(6, 13, 14, 0.65) 0%, rgba(7, 16, 18, 0.42) 45%, #04090a 96%);
+      pointer-events: none;
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Fixed Luxury Game Navigation Bar */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      z-index: 1000;
+      background: rgba(7, 15, 17, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(242, 207, 120, 0.3);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 0 22px rgba(86, 239, 198, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(13, 28, 30, 0.78);
+      border: 1px solid rgba(242, 207, 120, 0.4);
+      color: var(--gold-bright);
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.22), rgba(86, 239, 198, 0.24));
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(86, 239, 198, 0.32);
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
+    .nav-btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 0 6px rgba(242, 207, 120, 0.6));
+    }
+
+    .nav-btn-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .nav-btn-download {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.2), rgba(86, 239, 198, 0.2));
+      border: 1px solid var(--gold-primary);
+      box-shadow: 0 0 16px rgba(242, 207, 120, 0.2);
+    }
+
+    .nav-btn-download:hover {
+      background: linear-gradient(135deg, #f2cf78, #d4982f);
+      color: #071012;
+      box-shadow: 0 0 25px rgba(242, 207, 120, 0.6);
+    }
+
+    .nav-btn-download:hover .nav-btn-icon svg {
+      fill: #071012;
+    }
+
+    .nav-center-decor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-primary);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 0 1rem;
+      }
+      .nav-center-decor {
+        display: none;
+      }
+      .nav-btn {
+        padding: 7px 14px;
+        font-size: 0.76rem;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Section with Badges Row */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.8rem, 8.8vw, 7.2rem);
+      font-weight: 700;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(180deg, #f7fffd 15%, #ffe699 56%, #c49234 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 28px rgba(86, 239, 198, 0.25));
+      margin-bottom: 1rem;
+    }
+
+    .hero-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 22px;
+      background: linear-gradient(135deg, rgba(16, 35, 38, 0.9), rgba(7, 15, 17, 0.96));
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(86, 239, 198, 0.14);
+      transition: all 0.3s ease;
+    }
+
+    .hero-badge-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 6px 25px rgba(86, 239, 198, 0.26);
+    }
+
+    .hero-badge-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(86, 239, 198, 0.65));
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .hero-badge-text {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    /* Hero Showcase Grid */
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Character Portrait with Ornate Golden & Jade Frame */
+    .portrait-wrap {
+      position: relative;
+      border-radius: 28px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(242, 207, 120, 0.44), rgba(86, 239, 198, 0.28), rgba(6, 13, 14, 0.96));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 42px rgba(86, 239, 198, 0.22);
+    }
+
+    .portrait-frame-inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background: radial-gradient(circle at 50% 35%, rgba(86, 239, 198, 0.16), rgba(14, 30, 32, 0.92) 60%, #050b0c 100%);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), object-position 0.3s ease;
+    }
+
+    .portrait-img.mode-official {
+      object-fit: contain;
+      object-position: center 8%;
+      padding-top: 8px;
+    }
+
+    .portrait-wrap:hover .portrait-img {
+      transform: scale(1.04);
+    }
+
+    /* Local Ornate SVG Frame Overlay */
+    .frame-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .frame-overlay svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Portrait Art Switcher */
+    .art-switcher {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 4;
+      display: inline-flex;
+      background: rgba(7, 15, 17, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(242, 207, 120, 0.42);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .art-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .art-switch-btn:hover {
+      color: var(--gold-bright);
+    }
+
+    .art-switch-btn.active {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.26), rgba(86, 239, 198, 0.3));
+      color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(86, 239, 198, 0.25);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      padding: 1.8rem 1.5rem 1.35rem;
+      background: linear-gradient(to top, rgba(5, 11, 12, 0.97) 24%, rgba(5, 11, 12, 0.68) 68%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .character-info-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .mini-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(86, 239, 198, 0.14);
+      border: 1px solid rgba(86, 239, 198, 0.38);
+      color: #d9fff6;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .mini-badge.gold {
+      background: rgba(242, 207, 120, 0.2);
+      border-color: rgba(242, 207, 120, 0.52);
+      color: var(--gold-bright);
+    }
+
+    /* Hero Summary & Highlights Panel */
+    .hero-summary-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .role-banner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 1.8rem 2.2rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-banner-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--gold-primary), var(--jade-accent));
+    }
+
+    .role-banner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .char-profile-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.2;
+    }
+
+    .char-profile-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .char-profile-desc b {
+      color: #fff;
+    }
+
+    /* Key Numbers Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: rgba(11, 24, 26, 0.76);
+      border: 1px solid rgba(86, 239, 198, 0.24);
+      border-radius: var(--border-radius-md);
+      padding: 1.1rem 0.9rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 8px 25px rgba(86, 239, 198, 0.2);
+      background: rgba(16, 35, 38, 0.88);
+    }
+
+    .metric-val {
+      font-family: var(--font-latin);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .metric-val.jade {
+      color: var(--jade-accent);
+    }
+
+    .metric-val.blossom {
+      color: var(--blossom-accent);
+    }
+
+    .metric-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Section Separator */
+    .section-title-wrap {
+      text-align: center;
+      margin: 3rem 0 2rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary));
+    }
+
+    .section-title::after {
+      background: linear-gradient(90deg, var(--gold-primary), transparent);
+    }
+
+    @media (max-width: 640px) {
+      .section-title {
+        font-size: 1.45rem;
+        letter-spacing: 2px;
+      }
+      .section-title::before,
+      .section-title::after {
+        width: 28px;
+      }
+    }
+
+    /* Cards Layout Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(242, 207, 120, 0.72);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(86, 239, 198, 0.18);
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      opacity: 0.55;
+    }
+
+    .skill-card.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .skill-layout-flex {
+      display: flex;
+      gap: 1.8rem;
+      align-items: flex-start;
+      height: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .skill-layout-flex {
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Skill Icon Golden & Jade Glowing Circular Frame */
+    .skill-icon-outer {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      min-height: 96px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffe699, #d4982f 42%, #56efc6 76%, #f09bb9 100%);
+      box-shadow:
+        0 0 25px rgba(242, 207, 120, 0.36),
+        0 0 15px var(--jade-glow),
+        0 8px 20px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-card:hover .skill-icon-outer {
+      transform: scale(1.06) rotate(3deg);
+      box-shadow:
+        0 0 35px rgba(242, 207, 120, 0.58),
+        0 0 25px rgba(86, 239, 198, 0.52),
+        0 10px 25px rgba(0, 0, 0, 0.85);
+    }
+
+    .skill-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #061012;
+      border: 2px solid rgba(255, 230, 153, 0.78);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .skill-card:hover .skill-icon-img {
+      transform: scale(1.1);
+    }
+
+    /* Right Content Block of Skill Card */
+    .skill-content-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px dashed rgba(242, 207, 120, 0.22);
+    }
+
+    @media (max-width: 640px) {
+      .card-head {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.6px;
+      line-height: 1.15;
+    }
+
+    .card-category-badge {
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: rgba(86, 239, 198, 0.16);
+      border: 1px solid rgba(86, 239, 198, 0.48);
+      color: #8bf7dc;
+    }
+
+    .badge-aura {
+      background: rgba(182, 148, 255, 0.18);
+      border: 1px solid rgba(182, 148, 255, 0.45);
+      color: #d6c3ff;
+    }
+
+    .badge-shield {
+      background: rgba(240, 155, 185, 0.18);
+      border: 1px solid rgba(240, 155, 185, 0.45);
+      color: #ffc2d7;
+    }
+
+    .badge-ult {
+      background: linear-gradient(90deg, rgba(242, 207, 120, 0.26), rgba(86, 239, 198, 0.26));
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    .badge-relic {
+      background: rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: #ffe680;
+    }
+
+    .badge-verdict {
+      background: rgba(240, 155, 185, 0.2);
+      border: 1px solid rgba(240, 155, 185, 0.5);
+      color: #ffc2d7;
+    }
+
+    /* Quote Boxes */
+    .exact-quote-box {
+      background: rgba(7, 15, 17, 0.62);
+      border-left: 3px solid var(--jade-accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #eaf6f3;
+      position: relative;
+      text-align: left;
+    }
+
+    .relic-paragraphs-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      margin-bottom: 1.4rem;
+      text-align: left;
+    }
+
+    .relic-paragraph-item {
+      background: rgba(8, 19, 21, 0.72);
+      border-left: 3px solid #ffd700;
+      border-radius: 0 10px 10px 0;
+      padding: 1.15rem 2.2rem 1.15rem 1.4rem;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #f3faf8;
+      transition: background 0.2s ease, border-left-color 0.2s ease;
+      position: relative;
+    }
+
+    .relic-paragraph-item:hover {
+      background: rgba(14, 31, 34, 0.88);
+      border-left-color: var(--gold-bright);
+    }
+
+    .relic-paragraph-item::before {
+      content: '✦';
+      position: absolute;
+      top: 1.15rem;
+      right: 1.1rem;
+      font-size: 0.85rem;
+      color: rgba(242, 207, 120, 0.38);
+    }
+
+    .exact-quote-box.verdict-quote {
+      border-left-color: var(--blossom-accent);
+      background: rgba(14, 21, 24, 0.68);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .verdict-lead {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+
+    .quote-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Stat Chips */
+    .skill-highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .skill-highlights-row {
+        justify-content: center;
+      }
+    }
+
+    .chip-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(242, 207, 120, 0.08);
+      border: 1px solid rgba(242, 207, 120, 0.26);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .chip-stat.glow {
+      background: rgba(86, 239, 198, 0.12);
+      border-color: rgba(86, 239, 198, 0.36);
+      color: #c2fcf0;
+    }
+
+    /* Verdict Analysis Split */
+    .verdict-analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 640px) {
+      .verdict-analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .verdict-box {
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      background: rgba(7, 16, 18, 0.74);
+    }
+
+    .verdict-box.pro {
+      border: 1px solid rgba(86, 239, 198, 0.32);
+    }
+
+    .verdict-box.con {
+      border: 1px solid rgba(240, 155, 185, 0.36);
+    }
+
+    .verdict-box-h {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verdict-box.pro .verdict-box-h {
+      color: var(--jade-accent);
+    }
+
+    .verdict-box.con .verdict-box-h {
+      color: var(--blossom-accent);
+    }
+
+    .verdict-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Optional Collapsible DB Reference Drawer */
+    .db-drawer {
+      margin-top: 2rem;
+      background: rgba(11, 24, 26, 0.76);
+      border: 1px solid rgba(242, 207, 120, 0.28);
+      border-radius: var(--border-radius-lg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .db-drawer-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.15rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    .db-drawer-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .db-drawer-summary:hover {
+      background: rgba(86, 239, 198, 0.06);
+    }
+
+    .db-drawer-chevron {
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      transition: transform 0.25s ease;
+    }
+
+    .db-drawer[open] .db-drawer-chevron {
+      transform: rotate(180deg);
+    }
+
+    .db-drawer-body {
+      padding: 1.3rem 1.6rem 1.6rem;
+      border-top: 1px dashed rgba(242, 207, 120, 0.2);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .db-drawer-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .db-subhead {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 0.75rem;
+    }
+
+    .db-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .db-table th,
+    .db-table td {
+      text-align: left;
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid rgba(242, 207, 120, 0.12);
+      vertical-align: top;
+    }
+
+    .db-table th {
+      color: var(--gold-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .db-table td {
+      color: var(--text-muted);
+    }
+
+    .db-table td b {
+      color: var(--text-main);
+    }
+
+    .db-timeline-note {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(7, 16, 18, 0.7);
+      border-left: 3px solid var(--jade-accent);
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .db-timeline-note b {
+      color: var(--jade-accent);
+    }
+
+    .db-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .db-stat-pill {
+      background: rgba(7, 16, 18, 0.72);
+      border: 1px solid rgba(86, 239, 198, 0.18);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .db-stat-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .db-stat-val {
+      font-family: var(--font-latin);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .db-stat-rank {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--jade-accent);
+    }
+
+    .db-ratings-row {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .db-role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(242, 207, 120, 0.1);
+      border: 1px solid rgba(242, 207, 120, 0.25);
+      font-size: 0.78rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .db-role-chip img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .db-build-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(7, 16, 18, 0.7);
+      border: 1px solid rgba(242, 207, 120, 0.18);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .db-build-box b {
+      color: var(--gold-bright);
+    }
+
+    /* Footer Note */
+    .footer {
+      text-align: center;
+      margin-top: 4.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(242, 207, 120, 0.15);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================================
+       PRINT OPTIMIZATIONS (Скачать гайд / PDF)
+       ========================================================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1a1a1a !important;
+        padding-top: 0 !important;
+      }
+      .top-nav,
+      .bg-layer,
+      .bg-vignette,
+      #particles-canvas,
+      .art-switcher,
+      .db-drawer:not([open]) {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0.5cm !important;
+      }
+      .hero-title {
+        color: #111 !important;
+        -webkit-text-fill-color: #111 !important;
+        filter: none !important;
+      }
+      .hero-badge-item,
+      .role-banner-card,
+      .metric-card,
+      .skill-card,
+      .exact-quote-box,
+      .relic-paragraph-item,
+      .verdict-box,
+      .db-drawer {
+        background: #fbfbfb !important;
+        border: 1px solid #ccc !important;
+        color: #222 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .card-title,
+      .char-profile-title,
+      .section-title,
+      .verdict-lead,
+      .hero-badge-text,
+      .db-subhead {
+        color: #111 !important;
+      }
+      .exact-quote-box,
+      .relic-paragraph-item,
+      .char-profile-desc,
+      .char-profile-desc b,
+      .verdict-list,
+      .metric-lbl,
+      .db-table td {
+        color: #111 !important;
+      }
+      .skill-card {
+        margin-bottom: 1rem !important;
+      }
+      .chip-stat,
+      .mini-badge {
+        border: 1px solid #888 !important;
+        color: #222 !important;
+        background: #eee !important;
+      }
+      .metric-val {
+        color: #222 !important;
+      }
+      .portrait-caption {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-vignette"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="top-nav" aria-label="Панель навигации">
+    <button class="nav-btn" id="heroesBtn" title="Вернуться к колоде героев" onclick="window.location.href='../'">
+      <span class="nav-btn-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"></path>
+        </svg>
+      </span>
+      <span>Герои</span>
+    </button>
+
+    <div class="nav-center-decor" aria-hidden="true">
+      <span>✦</span>
+      <span>•</span>
+      <span>База Знаний</span>
+      <span>•</span>
+      <span>✦</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button type="button" class="nav-btn" id="adminEditBtn" title="Редактировать тексты">✏️</button>
+      <button class="nav-btn nav-btn-download" id="downloadGuideBtn" title="Распечатать или сохранить гайд в PDF" onclick="window.print()">
+        <span class="nav-btn-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path>
+          </svg>
+        </span>
+        <span>Скачать гайд</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <header class="hero-header">
+      <h1 class="hero-title" data-edit="nameRu">Яоцзи</h1>
+
+      <div class="hero-badges-row">
+        <div class="hero-badge-item">
+          <img src="assets/icon-support.webp" alt="Иконка: Саппорт" class="hero-badge-icon">
+          <span class="hero-badge-text">Саппорт</span>
+        </div>
+
+        <div class="hero-badge-item">
+          <img src="assets/icon-clubs.webp" alt="Иконка: Трефы" class="hero-badge-icon">
+          <span class="hero-badge-text">Трефы</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-showcase">
+
+      <div class="portrait-wrap">
+        <div class="portrait-frame-inner">
+          <div class="art-switcher" role="group" aria-label="Выбор изображения героя">
+            <button type="button" class="art-switch-btn active" data-art="art">Арт</button>
+            <button type="button" class="art-switch-btn" data-art="official">В игре</button>
+          </div>
+
+          <img src="assets/yaoji-art.jpg" alt="Яоцзи — Саппорт фракции Трефы" class="portrait-img" id="heroPortraitImg">
+
+          <div class="frame-overlay" aria-hidden="true">
+            <svg viewBox="0 0 400 340" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="goldFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe699" stop-opacity="0.88"></stop>
+                  <stop offset="50%" stop-color="#56efc6" stop-opacity="0.4"></stop>
+                  <stop offset="100%" stop-color="#f09bb9" stop-opacity="0.65"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="384" height="324" rx="14" fill="none" stroke="url(#goldFrameGrad)" stroke-width="1.5"></rect>
+              <rect x="14" y="14" width="372" height="312" rx="10" fill="none" stroke="rgba(242,207,120,0.22)" stroke-width="0.9"></rect>
+              <path d="M14 42 L14 14 L42 14 M22 30 L22 22 L30 22" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M358 14 L386 14 L386 42 M370 22 L378 22 L378 30" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M14 298 L14 326 L42 326 M22 310 L22 318 L30 318" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M358 326 L386 326 L386 298 M370 318 L378 318 L378 310" fill="none" stroke="#ffe699" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <div class="portrait-caption">
+            <div>
+              <div class="character-info-title">Яоцзи</div>
+              <div class="tag-cloud">
+                <span class="mini-badge gold">Саппорт</span>
+                <span class="mini-badge gold">Трефы</span>
+                <span class="mini-badge">Вселение</span>
+                <span class="mini-badge">Дебаффы</span>
+                <span class="mini-badge">Срез хила -60%</span>
+                <span class="mini-badge">Усиление урона +50%</span>
+                <span class="mini-badge">Неуязвимость</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-summary-panel">
+
+        <div class="role-banner-card">
+          <div class="role-banner-header">
+            <div class="char-profile-title">
+              <span>🌿</span> Роль и Стратегическое Назначение
+            </div>
+            <span class="mini-badge gold" data-edit="tierBadge">PvE S · PvP S · Релик +30</span>
+          </div>
+          <p class="char-profile-desc" data-edit="roleSummary">
+            <b>Яоцзи</b> — саппорт усиления урона и контроля поля боя через вселение. Со старта битвы она вселяется в самого переднего союзника, становится недоступной для атак и разворачивает вокруг него Миазматическое поле. Срезает атаку и лечение врагов, настакивает «Цветение и Порчу» до <b>+50%</b> входящего урона и обрушивает «Порчу» с Релика на 10 стаках, попутно прикрывая своего носителя.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">+50%</div>
+            <div class="metric-lbl">Урона по врагам (10 стаков)</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val jade">-60%</div>
+            <div class="metric-lbl">Входящего хила врагам</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val blossom">-25%</div>
+            <div class="metric-lbl">Атаки врагов в поле</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val">400%</div>
+            <div class="metric-lbl">АТК/сек ожог (10 стаков)</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val jade">-40%</div>
+            <div class="metric-lbl">Урона носителю (+5% HP/с)</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val blossom">-50%</div>
+            <div class="metric-lbl">АТК и Скор. атаки (Порча)</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-title-wrap">
+      <h2 class="section-title">Способности и Аналитика</h2>
+    </div>
+
+    <div class="content-grid" id="skillsGrid">
+
+      <!-- Скил 1: Сплетающиеся облака (Twining Clouds) -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <div class="skill-icon-outer" title="Иконка: Скил 1">
+            <div class="skill-icon-inner">
+              <img src="assets/skill-1.webp" alt="Иконка: Скил 1 — Сплетающиеся облака" class="skill-icon-img">
+            </div>
+          </div>
+
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Скил 1</h3>
+                <div class="quote-label">Сплетающиеся облака • Вселение &amp; Стаки</div>
+              </div>
+              <span class="card-category-badge badge-active">Стартовый / Активный</span>
+            </div>
+
+            <div class="exact-quote-box" data-edit="skill1">
+              <b>Пассивно:</b> в начале боя Яоцзи вселяется в самого переднего союзника на 12 сек. и становится недоступной для выбора целью, создавая вокруг носителя Миазматическое поле радиусом 4 м. После выхода из носителя получает на 50% меньше урона в течение 5 сек. <b>Активно:</b> наносит всем врагам в поле урон, равный 210% от атаки, и накладывает 1 стак «Цветения и Порчи» (перезарядка сокращается на 30%).
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">👻 Вселение в переднего союзника (12с)</span>
+              <span class="chip-stat glow">🌫️ Поле 4м · Неуязвимость в носителе</span>
+              <span class="chip-stat">💥 210% АТК + 1 стак (-30% КД)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Скил 2: Эрозия туманов (Mistborne Erosion) -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <div class="skill-icon-outer" title="Иконка: Скил 2">
+            <div class="skill-icon-inner">
+              <img src="assets/skill-2.webp" alt="Иконка: Скил 2 — Эрозия туманов" class="skill-icon-img">
+            </div>
+          </div>
+
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Скил 2</h3>
+                <div class="quote-label">Эрозия туманов • Срез Атаки &amp; Антихил</div>
+              </div>
+              <span class="card-category-badge badge-aura">Аура / Пассивный</span>
+            </div>
+
+            <div class="exact-quote-box" data-edit="skill2">
+              <b>Пассивно:</b> снижает силу атаки врагов внутри Миазматического поля на 25%, а получаемые ими эффекты лечения — на 60%. Аура работает непрерывно, пока противники остаются в зоне поля вокруг носителя (или по всей арене во время действия Ульты).
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">📉 -25% атаки врагов в поле</span>
+              <span class="chip-stat glow">🚫 -60% получаемого лечения</span>
+              <span class="chip-stat">🌫️ Давит команды на сустейне</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Скил 3: Укрытие облачной вуали (Cloudveil Shelter) -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <div class="skill-icon-outer" title="Иконка: Скил 3">
+            <div class="skill-icon-inner">
+              <img src="assets/skill-3.webp" alt="Иконка: Скил 3 — Укрытие облачной вуали" class="skill-icon-img">
+            </div>
+          </div>
+
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Скил 3</h3>
+                <div class="quote-label">Укрытие облачной вуали • Сейв Носителя</div>
+              </div>
+              <span class="card-category-badge badge-shield">Защита носителя</span>
+            </div>
+
+            <div class="exact-quote-box" data-edit="skill3">
+              Носитель получает на 40% меньше урона в течение 6 секунд и восстанавливает по 5% от максимального здоровья в секунду (до 30% макс. HP суммарно). Навык можно применить только пока Яоцзи находится внутри носителя.
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat glow">🛡️ -40% урона носителю (6 сек)</span>
+              <span class="chip-stat">💚 +5% макс. HP/сек (до 30% HP)</span>
+              <span class="chip-stat">🔗 Требует активного носителя</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ульта: Облака и дожди Ушаня (Clouds and Rain of Wushan) -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <div class="skill-icon-outer" title="Иконка: Ульта">
+            <div class="skill-icon-inner">
+              <img src="assets/skill-ult.webp" alt="Иконка: Ульта — Облака и дожди Ушаня" class="skill-icon-img">
+            </div>
+          </div>
+
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Ульта</h3>
+                <div class="quote-label">Облака и дожди Ушаня • Поле на Всю Арену</div>
+              </div>
+              <span class="card-category-badge badge-ult">Абсолютное умение</span>
+            </div>
+
+            <div class="exact-quote-box" data-edit="ult">
+              Расширяет Миазматическое поле на всё поле боя на 10 секунд. При активации сразу накладывает 1 стак «Цветения и Порчи» на всех врагов и добавляет ещё по 1 стаку каждые 2 сек. Каждый стак (до 10 стаков, длится 30с) увеличивает получаемый целью урон на 5% и наносит 40% от АТК Яоцзи в секунду. Если на момент каста носителя нет — мгновенно вселяется в самого переднего союзника.
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">🌐 Поле на всю арену (10 сек)</span>
+              <span class="chip-stat glow">🌸 До 6 стаков с Ульты (раз в 2с)</span>
+              <span class="chip-stat">🔥 На 10 стаках: +50% урона и 400% АТК/с</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Релик: Падают последние лепестки (Last Petals Fallen) -->
+      <article class="skill-card span-full">
+        <div class="skill-layout-flex">
+          <div class="skill-icon-outer" title="Иконка: Релик">
+            <div class="skill-icon-inner">
+              <img src="assets/skill-relic.webp" alt="Иконка: Релик — Падают последние лепестки" class="skill-icon-img">
+            </div>
+          </div>
+
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Релик</h3>
+                <div class="quote-label">Падают последние лепестки • Ключевая Механика</div>
+              </div>
+              <span class="card-category-badge badge-relic">Реликвия</span>
+            </div>
+
+            <div class="relic-paragraphs-container" data-edit="relic">
+              <div class="relic-paragraph-item">
+                Когда «Цветение и Порча» на каждом враге впервые достигает 10 стаков, на цель на 5 секунд накладывается «Порча»: враг теряет 5% максимального здоровья в секунду, а его сила атаки и скорость атаки снижаются на 50%.
+              </div>
+              <div class="relic-paragraph-item">
+                Каждый раз, когда носитель теряет 30% от своего максимального запаса здоровья, Яоцзи немедленно применяет дополнительный каст Скила 1 по всем врагам в Миазматическом поле — ускоряя набор 10 стаков именно тогда, когда по передовой бьют сильнее всего.
+              </div>
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">☠️ Порча на 10 стаках (5 сек)</span>
+              <span class="chip-stat glow">🩸 -5% макс. HP/сек</span>
+              <span class="chip-stat">📉 -50% АТК и -50% скор. атаки</span>
+              <span class="chip-stat glow">⚡ Доп. Скил 1 каждые -30% HP носителя</span>
+              <span class="chip-stat">⭐ Рекомендуемый порог: Релик +30</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Вывод -->
+      <article class="skill-card span-full">
+        <div class="card-head">
+          <div class="card-title-group">
+            <h3 class="card-title">Вывод</h3>
+            <div class="quote-label">Оценка Полезности, Мета &amp; Стратегия</div>
+          </div>
+          <span class="card-category-badge badge-verdict">Вердикт</span>
+        </div>
+
+        <div class="exact-quote-box verdict-quote" data-edit="verdict">
+          <p class="verdict-lead">Яоцзи превращает затяжной бой в мощнейший усилитель урона для всей команды, оставаясь при этом неуязвимой внутри передового союзника.</p>
+          <p>Весь её геймплей строится вокруг отметки в 10 стаков «Цветения и Порчи». Одна лишь Ульта за полные 10 секунд даёт максимум 6 стаков (1 на касте + по 1 каждые 2 секунды), поэтому остальные 4 стака обязательно добираются через активные касты Скила 1 и срабатывания Релика от потери HP носителя. На 10 стаках враги получают +50% входящего урона, горят на 400% АТК Яоцзи в секунду и ловят жёсткую «Порчу».</p>
+          <p>Критически важно помнить про позиционирование: Яоцзи всегда вселяется в самого переднего союзника, а не в главного керри. Если передовой танк/брузер упадёт до набора стаков, исчезнет и поле, и «Укрытие облачной вуали», и проки Релика — поэтому впереди должен стоять живучий герой, а рядом полезно держать командный сустейн (щиты, клинс, хил).</p>
+          <p>Яоцзи — саппорт под серьёзные вложения и длинные бои: в коротких стычках она не успевает раскрыть 10 стаков, зато в мидгейме и эндгейме PvE/PvP раскрывается на тир S. Ориентир по сборке — минимум <b>Mythic + Релик 30</b>, а в идеале <b>Divine V</b>.</p>
+        </div>
+
+        <div class="verdict-analysis-grid">
+          <div class="verdict-box pro">
+            <div class="verdict-box-h"><span>✦</span> Сильные стороны</div>
+            <ul class="verdict-list" data-edit="pros">
+              <li>• До +50% входящего урона по врагам и 400% АТК/сек на 10 стаках «Цветения и Порчи».</li>
+              <li>• Сильнейший контроль темпа: -25% атаки и -60% лечения врагам, а с «Порчей» ещё -50% АТК, -50% скорости атаки и -5% HP/сек.</li>
+              <li>• Недосягаема для фокуса врагов во время вселения (12с) и плотно сейвит передового носителя (-40% урона и +5% HP/с).</li>
+            </ul>
+          </div>
+
+          <div class="verdict-box con">
+            <div class="verdict-box-h"><span>✖</span> Ограничения и слабости</div>
+            <ul class="verdict-list" data-edit="cons">
+              <li>• Сама Ульта даёт лишь 5–6 стаков — без Скила 1 и Релика +30 (и проков от потери HP носителя) до 10 стаков добраться сложно.</li>
+              <li>• Жёстко привязана к самому переднему союзнику: ранняя смерть фронта выключает поле, защиту и доп. касты Релика.</li>
+              <li>• Требует высоких вложений (минимум Mythic + Релик 30) и проседает в слишком быстрых боях, где всё решается до разгона стаков.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Collapsible Reference Drawer from motto-immortal-db.com -->
+    <details class="db-drawer">
+      <summary class="db-drawer-summary">
+        <span>📖 Справка из базы Motto Immortal DB (прокачка, таймлайн стаков, статы, билды и синергии)</span>
+        <span class="db-drawer-chevron">▼</span>
+      </summary>
+      <div class="db-drawer-body">
+        <div>
+          <h3 class="db-subhead">Прогрессия умений по уровням</h3>
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Слот</th>
+                <th>Оригинал (EN)</th>
+                <th>Масштабирование по уровням</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Скил 1</b></td>
+                <td>Twining Clouds</td>
+                <td>Вселение 12с (-50% урона 5с после выхода). Акт.: 150% → <b>Lv.2:</b> 180% → <b>Lv.3:</b> 210% АТК → <b>Lv.4:</b> -30% КД</td>
+              </tr>
+              <tr>
+                <td><b>Скил 2</b></td>
+                <td>Mistborne Erosion</td>
+                <td>База: -15% АТК / -30% хила → <b>Lv.2:</b> -20% АТК → <b>Lv.3:</b> -60% хила → <b>Lv.4:</b> -25% АТК</td>
+              </tr>
+              <tr>
+                <td><b>Скил 3</b></td>
+                <td>Cloudveil Shelter</td>
+                <td>База: -30% урона (5с), +3% HP/с → <b>Lv.2:</b> -40% урона → <b>Lv.3:</b> +5% HP/с → <b>Lv.4:</b> 6с длительность</td>
+              </tr>
+              <tr>
+                <td><b>Ульта</b></td>
+                <td>Clouds and Rain of Wushan</td>
+                <td>База: поле на всё поле 8с, 25% АТК/с, +3% урона/стак → <b>Lv.2:</b> 40% АТК/с → <b>Lv.3:</b> 10с → <b>Lv.4:</b> +5% урона/стак</td>
+              </tr>
+              <tr>
+                <td><b>Релик</b></td>
+                <td>Last Petals Fallen</td>
+                <td><b>База:</b> Порча 3% HP/с, -30% АТК/СкАт → <b>Lv.2:</b> доп. Скил 1 при -40% HP → <b>Lv.3:</b> 5% HP/с, -50% АТК/СкАт → <b>Lv.4:</b> при -30% HP</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="db-timeline-note">
+            <b>Таймлайн 10 стаков Ульты:</b> 0с (1 стак) → 2с (2) → 4с (3) → 6с (4) → 8с (5, конец базы) → 10с (6, конец Lv.3+). Остальные 4 стака добираются активным кастом <b>Скила 1</b> и триггерами <b>Релика</b> при потере 30% HP носителем. Стаки держатся 30 сек.
+          </div>
+
+          <div class="db-build-box">
+            <b>Рекомендуемые герои рядом:</b> Nyx, Heracles (ключевые партнёры по урону/спире) · <b>Сустейн для выживания фронта:</b> Cancer, Dionysus, Tefnut, Mengpo, Meret.<br>
+            <b>Популярные Virtues (n=41):</b> Sacrifice ×4 (34%), Stoic ×4 (29%), Faith ×1 (27%), Temperance ×1 (27%), Desire ×2 (24%), Justice ×1 (22%).<br>
+            <b>Приоритет статов в Артефактах:</b> Слот 1: Lifesteal Eff. / Cooldown Haste / ATK% · Слот 2: CRIT DMG RED / P-DMG RED / Healing Eff. · Слот 3: ATK% / Ultimate Power / CRIT RES · Слот 4: CRIT Rate / CRIT DMG / Healing Eff.
+          </div>
+        </div>
+
+        <div>
+          <h3 class="db-subhead">Статы (Divine V · Lv. 300) и Тир</h3>
+          <div class="db-stats-grid">
+            <div class="db-stat-pill">
+              <span class="db-stat-name">Might (Сила)</span>
+              <span class="db-stat-val">632,000 <span class="db-stat-rank">#13/81</span></span>
+            </div>
+            <div class="db-stat-pill">
+              <span class="db-stat-name">Health (Здоровье)</span>
+              <span class="db-stat-val">1,644,803 <span class="db-stat-rank">#70/81</span></span>
+            </div>
+            <div class="db-stat-pill">
+              <span class="db-stat-name">Attack (Атака)</span>
+              <span class="db-stat-val">226,617 <span class="db-stat-rank">#24/81</span></span>
+            </div>
+            <div class="db-stat-pill">
+              <span class="db-stat-name">Armor / M.Res</span>
+              <span class="db-stat-val">34,627 <span class="db-stat-rank">#52 / #52</span></span>
+            </div>
+            <div class="db-stat-pill">
+              <span class="db-stat-name">Dodge Rate</span>
+              <span class="db-stat-val">6% <span class="db-stat-rank">#10/41</span></span>
+            </div>
+            <div class="db-stat-pill">
+              <span class="db-stat-name">Crit / Crit Res</span>
+              <span class="db-stat-val">4% / 6% <span class="db-stat-rank">#49 / #15</span></span>
+            </div>
+          </div>
+
+          <div class="db-ratings-row">
+            <span class="db-role-chip"><img src="assets/icon-arcane.webp" alt="Arcane"> Роль: Arcane</span>
+            <span class="db-role-chip">Тир: A</span>
+            <span class="db-role-chip">PvE: B / S / S</span>
+            <span class="db-role-chip">PvP: B / A / S</span>
+            <span class="db-role-chip">Релик: мин. 10 / рек. 30</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <p>Инфографика персонажа <b>Яоцзи</b> • Трефы Саппорт • База Знаний</p>
+      <p style="margin-top: 5px; font-size: 0.78rem; opacity: 0.75;">Приятной игры!</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Portrait art toggle (generated art vs official in-game render)
+    (function initPortraitSwitcher() {
+      const img = document.getElementById('heroPortraitImg');
+      const buttons = document.querySelectorAll('.art-switch-btn');
+      if (!img || !buttons.length) return;
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-art');
+          buttons.forEach(b => b.classList.toggle('active', b === btn));
+          if (mode === 'official') {
+            img.src = 'assets/yaoji-official.webp';
+            img.classList.add('mode-official');
+          } else {
+            img.src = 'assets/yaoji-art.jpg';
+            img.classList.remove('mode-official');
+          }
+        });
+      });
+    })();
+
+    // Ambient floating glowing bokeh particles (jade, antique gold, blossom pink)
+    (function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const colors = [
+        'rgba(86, 239, 198, ',
+        'rgba(242, 207, 120, ',
+        'rgba(255, 230, 153, ',
+        'rgba(240, 155, 185, '
+      ];
+
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const count = 48;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticle(randomY) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 10,
+          r: Math.random() * 2.4 + 0.8,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: -(Math.random() * 0.42 + 0.14),
+          alpha: Math.random() * 0.48 + 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+
+      resize();
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle(true));
+      }
+
+      window.addEventListener('resize', resize);
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -12 || p.x < -12 || p.x > width + 12) {
+            particles[i] = createParticle(false);
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + p.alpha + ')';
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = p.color + '0.6)';
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      tick();
+    })();
+  </script>
+  <script src="../admin-bridge.js" data-hero="yaoji"></script>
+</body>
+</html>

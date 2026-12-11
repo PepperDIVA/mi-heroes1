@@ -1191,7 +1191,7 @@
   <canvas id="particles-canvas"></canvas>
 
   <nav class="top-nav" aria-label="Панель навигации">
-    <button class="nav-btn" id="heroesBtn" title="Вернуться к списку героев" onclick="window.history.length > 1 ? window.history.back() : window.scrollTo({top: 0, behavior: 'smooth'})">
+    <button class="nav-btn" id="heroesBtn" title="Вернуться к колоде героев" onclick="window.location.href='../'">
       <span class="nav-btn-icon">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"></path>
@@ -1208,20 +1208,23 @@
       <span>✦</span>
     </div>
 
-    <button class="nav-btn nav-btn-download" id="downloadGuideBtn" title="Распечатать или сохранить гайд в PDF" onclick="window.print()">
-      <span class="nav-btn-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path>
-        </svg>
-      </span>
-      <span>Скачать гайд</span>
-    </button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button type="button" class="nav-btn" id="adminEditBtn" title="Редактировать тексты">✏️</button>
+      <button class="nav-btn nav-btn-download" id="downloadGuideBtn" title="Распечатать или сохранить гайд в PDF" onclick="window.print()">
+        <span class="nav-btn-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path>
+          </svg>
+        </span>
+        <span>Скачать гайд</span>
+      </button>
+    </div>
   </nav>
 
   <div class="container">
 
     <header class="hero-header">
-      <h1 class="hero-title">Мацзу</h1>
+      <h1 class="hero-title" data-edit="nameRu">Мацзу</h1>
 
       <div class="hero-badges-row">
         <div class="hero-badge-item">
@@ -1289,9 +1292,9 @@
             <div class="char-profile-title">
               <span>🌊</span> Роль и Стратегическое Назначение
             </div>
-            <span class="mini-badge gold">PvE A · Релик +20</span>
+            <span class="mini-badge gold" data-edit="tierBadge">PvE A · Релик +20</span>
           </div>
-          <p class="char-profile-desc">
+          <p class="char-profile-desc" data-edit="roleSummary">
             <b>Мацзу</b> — саппорт, чья ключевая механика — управление таймингом входящего урона. Ульта укрывает весь отряд щитом и растягивает часть удара во времени, Скил 3 вытаскивает просевших союзников, а Скил 1 и Релик ускоряют старт боя энергией и баффом атаки.
           </p>
         </div>
@@ -1355,7 +1358,7 @@
               <span class="card-category-badge badge-aura">Стартовый / Пассивный</span>
             </div>
 
-            <div class="exact-quote-box">
+            <div class="exact-quote-box" data-edit="skill1">
               При вступлении в бой все союзные юниты один раз применяют лунные печати. Если при этом применяются Священные печати, они получают 100 ед. энергии и бонус к атаке в размере 60%.
             </div>
 
@@ -1386,7 +1389,7 @@
               <span class="card-category-badge badge-passive">Пассивный скилл</span>
             </div>
 
-            <div class="exact-quote-box">
+            <div class="exact-quote-box" data-edit="skill2">
               За каждого выжившего союзника Мацзу получает на 20% меньше урона, а её восстановление энергии со временем увеличивается на 10%.
             </div>
 
@@ -1417,7 +1420,7 @@
               <span class="card-category-badge badge-active">Активный скилл</span>
             </div>
 
-            <div class="exact-quote-box">
+            <div class="exact-quote-box" data-edit="skill3">
               Мацзу лечит самого ослабленного союзника на объём здоровья, равный 250% от атаки плюс 25% от потерянного здоровья. На максимальном уровне скила этот эффект распространяется на 1-го дополнительного союзника.
             </div>
 
@@ -1448,7 +1451,7 @@
               <span class="card-category-badge badge-ult">Абсолютное умение</span>
             </div>
 
-            <div class="exact-quote-box">
+            <div class="exact-quote-box" data-edit="ult">
               Мацзу даёт всем союзникам щит в размере 500% от атаки. В течение следующих 8 секунд 40% получаемого ими урона откладывается и наносится постепенно в течение 5 сек.
             </div>
 
@@ -1479,7 +1482,7 @@
               <span class="card-category-badge badge-relic">Реликвия</span>
             </div>
 
-            <div class="relic-paragraphs-container">
+            <div class="relic-paragraphs-container" data-edit="relic">
               <div class="relic-paragraph-item">
                 При применении Ульты повышает атаку всех союзников на 30% на 8 секунд, а также 50% получаемого ими урона откладывается и наносится постепенно в течение 7 секунд.
               </div>
@@ -1508,7 +1511,7 @@
           <span class="card-category-badge badge-verdict">Вердикт</span>
         </div>
 
-        <div class="exact-quote-box verdict-quote">
+        <div class="exact-quote-box verdict-quote" data-edit="verdict">
           <p class="verdict-lead">Мацзу не спасает от взрывного урона. Она делает так, что у команды появляется время этот урон пережить.</p>
           <p>Её геймплей — это управление таймингом входящего урона. Ульта закрывает щитом весь отряд и растягивает часть удара во времени, чтобы он не приходил весь сразу. Скил 3 вытаскивает союзников с низкого здоровья, а Скил 1 даёт энергию на старте боя и прибавку к атаке. Реликвия усиливает ту же идею: временный бафф атаки команде и более частое использование Ульты.</p>
           <p>Работает ли Мацзу, зависит от команды. Щиты и лечение перекрывают отложенный урон. Энергия ускоряет следующие применения Ульты. Керри использует бафф атаки, чтобы не отпускать врага.</p>
@@ -1518,7 +1521,7 @@
         <div class="verdict-analysis-grid">
           <div class="verdict-box pro">
             <div class="verdict-box-h"><span>✦</span> Сильные стороны</div>
-            <ul class="verdict-list">
+            <ul class="verdict-list" data-edit="pros">
               <li>• Смягчает пиковый урон: щит 500% от АТК всей пати и растягивание 40–50% урона на 5–7 секунд.</li>
               <li>• Мощный стартовый разгон: +200% энергии с Релика +20 и бафф +60% атаки / +100 энергии со Священных печатей.</li>
               <li>• Уверенно держит просевшие цели (+250% АТК и 25% потерянного HP) и сама получает меньше урона, пока союзники живы.</li>
@@ -1527,7 +1530,7 @@
 
           <div class="verdict-box con">
             <div class="verdict-box-h"><span>✖</span> Ограничения и слабости</div>
-            <ul class="verdict-list">
+            <ul class="verdict-list" data-edit="cons">
               <li>• Не закрывает нехватку собственного ДПС команды — её ценность раскрывается только при сильном керри.</li>
               <li>• В отрядах, где выживаемость уже стабильна и без дополнительной защиты, слот Мацзу становится избыточным.</li>
               <li>• Для раскрытия стартовой Ульты и полного потенциала требует прокачки Релика как минимум до +20.</li>
@@ -1722,5 +1725,6 @@
       tick();
     })();
   </script>
+  <script src="../admin-bridge.js" data-hero="mazu"></script>
 </body>
 </html>

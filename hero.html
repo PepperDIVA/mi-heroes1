@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Герой | База Знаний Motto Immortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090610;
+      --bg-card: rgba(20, 11, 28, 0.78);
+      --gold-primary: #f2cf78;
+      --gold-bright: #ffe699;
+      --gold-dark: #b88628;
+      --gold-border: rgba(242, 207, 120, 0.36);
+      --accent-main: #c78dff;
+      --accent-glow: rgba(199, 141, 255, 0.35);
+      --accent-sec: #6ce5c8;
+      --text-main: #f7f1fb;
+      --text-muted: #c2b0cf;
+      --border-radius-lg: 20px;
+      --border-radius-md: 12px;
+      --font-display: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+      --font-latin: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    body[data-faction="diamonds"] {
+      --bg-dark: #0a070d;
+      --bg-card: rgba(24, 14, 22, 0.78);
+      --accent-main: #f2cf78;
+      --accent-glow: rgba(242, 207, 120, 0.36);
+      --accent-sec: #6ce5c8;
+    }
+    body[data-faction="clubs"] {
+      --bg-dark: #060d0e;
+      --bg-card: rgba(11, 24, 26, 0.78);
+      --accent-main: #56efc6;
+      --accent-glow: rgba(86, 239, 198, 0.36);
+      --accent-sec: #f09bb9;
+    }
+    body[data-faction="hearts"] {
+      --bg-dark: #0d0509;
+      --bg-card: rgba(28, 11, 18, 0.78);
+      --accent-main: #ff6b81;
+      --accent-glow: rgba(255, 107, 129, 0.38);
+      --accent-sec: #ffd280;
+    }
+    body[data-faction="spades"] {
+      --bg-dark: #060a12;
+      --bg-card: rgba(11, 18, 34, 0.78);
+      --accent-main: #70b5ff;
+      --accent-glow: rgba(112, 181, 255, 0.38);
+      --accent-sec: #7ff5d4;
+    }
+    body[data-faction="starglint"] {
+      --bg-dark: #090512;
+      --bg-card: rgba(22, 10, 36, 0.78);
+      --accent-main: #c78dff;
+      --accent-glow: rgba(199, 141, 255, 0.38);
+      --accent-sec: #80ffc2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      padding-top: 72px;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-position: center 20%;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: brightness(0.24) contrast(1.18) saturate(1.15) blur(16px);
+      transform: scale(1.08);
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 25%, var(--accent-glow) 0%, rgba(8, 4, 14, 0.85) 60%, #05030a 100%),
+        linear-gradient(to bottom, rgba(7, 4, 14, 0.7) 0%, rgba(7, 4, 14, 0.5) 45%, #05030a 96%);
+      pointer-events: none;
+    }
+
+    #particles-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      z-index: 1000;
+      background: rgba(11, 6, 18, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(242, 207, 120, 0.3);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      gap: 0.75rem;
+    }
+
+    .nav-actions-right { display: flex; align-items: center; gap: 10px; }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(24, 14, 34, 0.76);
+      border: 1px solid rgba(242, 207, 120, 0.4);
+      color: var(--gold-bright);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
+    .nav-btn-download {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.22), var(--accent-glow));
+      border-color: var(--gold-primary);
+    }
+
+    .nav-center-decor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    @media (max-width: 820px) {
+      .top-nav { padding: 0 1rem; }
+      .nav-center-decor { display: none; }
+      .nav-btn { padding: 7px 12px; font-size: 0.74rem; letter-spacing: 0.6px; }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-header { text-align: center; margin-bottom: 2.8rem; }
+
+    .preview-notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(242, 207, 120, 0.12);
+      border: 1px solid rgba(242, 207, 120, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 8vw, 6.4rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(180deg, #fffdf8 15%, #ffe699 56%, #c49234 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 26px var(--accent-glow));
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-sub-en {
+      font-size: 0.88rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, rgba(24, 14, 34, 0.9), rgba(10, 6, 16, 0.96));
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-badge-icon { width: 24px; height: 24px; object-fit: contain; }
+    .hero-badge-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 2.4rem;
+      margin-bottom: 3.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-showcase { grid-template-columns: 1fr; }
+    }
+
+    .portrait-wrap {
+      position: relative;
+      border-radius: 28px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(242, 207, 120, 0.42), var(--accent-glow), rgba(9, 6, 16, 0.96));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 40px var(--accent-glow);
+    }
+
+    .portrait-frame-inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background: radial-gradient(circle at 50% 35%, var(--accent-glow), rgba(12, 8, 20, 0.95) 65%, #07040e 100%);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .frame-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .frame-overlay svg { width: 100%; height: 100%; display: block; }
+
+    .portrait-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 3;
+      padding: 1.8rem 1.5rem 1.35rem;
+      background: linear-gradient(to top, rgba(7, 4, 14, 0.97) 24%, rgba(7, 4, 14, 0.68) 68%, transparent 100%);
+    }
+
+    .character-info-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+    .mini-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid color-mix(in srgb, var(--accent-sec) 42%, transparent);
+      color: #eafbf7;
+      font-weight: 600;
+    }
+
+    .mini-badge.gold {
+      background: rgba(242, 207, 120, 0.2);
+      border-color: rgba(242, 207, 120, 0.52);
+      color: var(--gold-bright);
+    }
+
+    .hero-summary-panel { display: flex; flex-direction: column; gap: 1.4rem; }
+
+    .role-banner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 1.8rem 2.2rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-banner-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold-primary), var(--accent-main));
+    }
+
+    .role-banner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .char-profile-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .char-profile-desc { font-size: 0.98rem; color: var(--text-muted); line-height: 1.7; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(242, 207, 120, 0.24);
+      border-radius: var(--border-radius-md);
+      padding: 1.05rem 0.85rem;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: var(--font-latin);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .metric-val.accent { color: var(--accent-main); }
+    .metric-val.sec { color: var(--accent-sec); }
+
+    .metric-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .section-title-wrap { text-align: center; margin: 3rem 0 2rem; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary));
+    }
+    .section-title::after {
+      background: linear-gradient(90deg, var(--gold-primary), transparent);
+    }
+
+    @media (max-width: 640px) {
+      .section-title { font-size: 1.4rem; letter-spacing: 2px; }
+      .section-title::before, .section-title::after { width: 28px; }
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .content-grid { grid-template-columns: 1fr; }
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card.span-full { grid-column: 1 / -1; }
+
+    .skill-layout-flex {
+      display: flex;
+      gap: 1.8rem;
+      align-items: flex-start;
+      height: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .skill-layout-flex {
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    .skill-icon-outer {
+      width: 96px; height: 96px; min-width: 96px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffe699, #d4982f 42%, var(--accent-main) 78%, var(--accent-sec) 100%);
+      box-shadow: 0 0 24px var(--accent-glow), 0 8px 20px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-icon-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #090512;
+      border: 2px solid rgba(255, 230, 153, 0.75);
+    }
+
+    .skill-icon-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .skill-content-block { flex: 1; display: flex; flex-direction: column; width: 100%; }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed rgba(242, 207, 120, 0.22);
+    }
+
+    @media (max-width: 640px) {
+      .card-head { flex-direction: column; align-items: center; }
+    }
+
+    .card-title { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: #fff; line-height: 1.15; }
+    .quote-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold-dark); font-weight: 700; }
+
+    .card-category-badge {
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      background: rgba(242, 207, 120, 0.14);
+      border: 1px solid rgba(242, 207, 120, 0.42);
+      color: var(--gold-bright);
+    }
+
+    .exact-quote-box {
+      background: rgba(8, 5, 14, 0.6);
+      border-left: 3px solid var(--accent-main);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #f3ecfb;
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    .upgrades-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 0.4rem;
+      text-align: left;
+    }
+
+    .upgrade-row {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(242, 207, 120, 0.06);
+      border: 1px solid rgba(242, 207, 120, 0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .upgrade-row b { color: var(--gold-bright); margin-right: 6px; }
+
+    .verdict-analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+    @media (max-width: 640px) { .verdict-analysis-grid { grid-template-columns: 1fr; } }
+
+    .verdict-box { border-radius: 10px; padding: 1.15rem 1.25rem; background: rgba(10, 6, 16, 0.72); }
+    .verdict-box.pro { border: 1px solid rgba(108, 229, 200, 0.34); }
+    .verdict-box.con { border: 1px solid rgba(240, 155, 185, 0.36); }
+    .verdict-box-h { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.55rem; }
+    .verdict-box.pro .verdict-box-h { color: #80ffc2; }
+    .verdict-box.con .verdict-box-h { color: #ff9eab; }
+    .verdict-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.88rem; color: var(--text-muted); }
+
+    .inline-edit-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.22), var(--accent-glow));
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-bright);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(242, 207, 120, 0.15);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; padding-top: 0 !important; }
+      .top-nav, .bg-layer, .bg-vignette, #particles-canvas, .inline-edit-cta { display: none !important; }
+      .skill-card, .role-banner-card, .metric-card, .exact-quote-box, .verdict-box {
+        background: #fbfbfb !important; border: 1px solid #ccc !important; color: #111 !important; box-shadow: none !important;
+      }
+      .hero-title { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-vignette"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="top-nav" aria-label="Панель навигации">
+    <a class="nav-btn" href="./" title="Вернуться к колоде героев">
+      <span>‹</span>
+      <span>Герои</span>
+    </a>
+
+    <div class="nav-center-decor" aria-hidden="true">
+      <span>✦</span><span>•</span><span>База Знаний</span><span>•</span><span>✦</span>
+    </div>
+
+    <div class="nav-actions-right">
+      <button type="button" class="nav-btn" id="editHeroBtn" title="Редактировать тексты">✏️ Редактировать</button>
+      <button type="button" class="nav-btn nav-btn-download" onclick="window.print()">Скачать гайд</button>
+    </div>
+  </nav>
+
+  <main class="container" id="heroPageRoot">
+    <div style="text-align:center;padding:5rem 1rem;color:#c2b0cf;">Загрузка данных героя...</div>
+  </main>
+
+  <script src="admin-bridge.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const root = document.getElementById('heroPageRoot');
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get('id') || '').trim().toLowerCase();
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      const SLOT_MAP = [
+        { dbSlot: 'skill_2', editKey: 'skill1', title: 'Скил 1', badge: 'Активный / Пассивный' },
+        { dbSlot: 'skill_3', editKey: 'skill2', title: 'Скил 2', badge: 'Навык / Аура' },
+        { dbSlot: 'skill_4', editKey: 'skill3', title: 'Скил 3', badge: 'Пассивный навык' },
+        { dbSlot: 'skill_1', editKey: 'ult', title: 'Ульта', badge: 'Абсолютное умение' },
+        { dbSlot: 'relic', editKey: 'relic', title: 'Релик', badge: 'Реликвия', spanFull: true }
+      ];
+
+      function renderHero(hero) {
+        document.body.setAttribute('data-faction', hero.faction || 'starglint');
+        document.title = `${hero.nameRu || hero.nameEn} — ${hero.factionRu} ${hero.classRu} | База Знаний`;
+
+        const bg = document.getElementById('bgLayer');
+        if (bg) bg.style.backgroundImage = `url("${hero.cardArt}")`;
+
+        const notice = hero.hasGuide
+          ? `<div class="preview-notice-pill">✦ Полный гайд · ${esc(hero.rarityRu)}</div>`
+          : `<div class="preview-notice-pill">📖 Превью из базы Motto Immortal DB · ${esc(hero.rarityRu)}</div>`;
+
+        const roleText = hero.roleSummary ||
+          `${hero.nameRu || hero.nameEn} — герой класса «${hero.classRu}» (масть ${hero.factionRu}, роль ${hero.roleRu}). Данные подгружены из базы Motto Immortal DB; через кнопку «Редактировать» можно добавить собственный разбор и рекомендации.`;
+
+        const stats = hero.stats || {};
+        const ratings = hero.ratings || {};
+        const pve = ratings.pve || {};
+        const pvp = ratings.pvp || {};
+        const inv = hero.investment || {};
+
+        const metrics = [
+          { val: hero.tier || '—', cls: '', lbl: 'Общий Тир' },
+          { val: (stats.might && stats.might.value) || '—', cls: 'accent', lbl: `Сила (${(stats.might && stats.might.rank) || 'Lv.300'})` },
+          { val: (stats.health && stats.health.value) || '—', cls: 'sec', lbl: 'Здоровье (Lv.300)' },
+          { val: (stats.attack && stats.attack.value) || '—', cls: '', lbl: 'Атака (Lv.300)' },
+          { val: `${pve.early || '—'} / ${pve.mid || '—'} / ${pve.end || '—'}`, cls: 'accent', lbl: 'PvE (Ран. / Мид / Энд)' },
+          { val: `Мин ${inv.minRelic || '0'} · Рек ${inv.recRelic || '0'}`, cls: 'sec', lbl: `Релик · PvP ${pvp.end || '—'}` }
+        ];
+
+        const tagsHtml = [
+          `<span class="mini-badge gold">${esc(hero.classRu)}</span>`,
+          `<span class="mini-badge gold">${esc(hero.factionRu)}</span>`,
+          `<span class="mini-badge">${esc(hero.roleRu)}</span>`,
+          ...(hero.tagsRu || []).map(t => `<span class="mini-badge">${esc(t)}</span>`)
+        ].join('');
+
+        const skillsHtml = SLOT_MAP.map(cfg => {
+          const sk = (hero.skills || []).find(s => s.slot === cfg.dbSlot);
+          const customText = hero.skillTexts && hero.skillTexts[cfg.editKey];
+          const textToShow = (typeof customText === 'string' && customText.trim())
+            ? customText
+            : ((sk && sk.description) || 'Описание не указано.');
+          const iconSrc = (sk && sk.icon) ? sk.icon : `assets/icons/factions/${hero.faction}.webp`;
+          const subTitle = (sk && sk.name) ? sk.name : cfg.title;
+          const upgradesHtml = (!customText && sk && sk.upgrades && sk.upgrades.length)
+            ? `<div class="upgrades-list">${sk.upgrades.map(u => `<div class="upgrade-row"><b>${esc(u.level)}:</b>${esc(u.text)}</div>`).join('')}</div>`
+            : '';
+
+          return `
+            <article class="skill-card ${cfg.spanFull ? 'span-full' : ''}">
+              <div class="skill-layout-flex">
+                <div class="skill-icon-outer">
+                  <div class="skill-icon-inner">
+                    <img src="${esc(iconSrc)}" alt="${esc(cfg.title)}" class="skill-icon-img">
+                  </div>
+                </div>
+                <div class="skill-content-block">
+                  <div class="card-head">
+                    <div>
+                      <h3 class="card-title">${esc(cfg.title)}</h3>
+                      <div class="quote-label">${esc(subTitle)}</div>
+                    </div>
+                    <span class="card-category-badge">${esc(cfg.badge)}</span>
+                  </div>
+                  <div class="exact-quote-box">${esc(textToShow)}</div>
+                  ${upgradesHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const hasVerdict = !!(hero.verdictLead || hero.verdictBody);
+        const verdictContent = hasVerdict
+          ? `
+            <div class="exact-quote-box">
+              ${hero.verdictLead ? `<div style="color:var(--gold-bright);font-weight:700;margin-bottom:8px;">${esc(hero.verdictLead)}</div>` : ''}
+              <div>${esc(hero.verdictBody || '')}</div>
+            </div>
+          `
+          : `
+            <div class="exact-quote-box">
+              Пока для этого персонажа открыто авто-превью из базы Motto Immortal DB. Вы можете в любой момент добавить сюда авторский вывод, плюсы, минусы и перевод описаний через кнопку редактирования.
+              <div><button type="button" class="inline-edit-cta" id="inlineVerdictEditBtn">✏️ Заполнить гайд в админке</button></div>
+            </div>
+          `;
+
+        const prosHtml = (hero.pros && hero.pros.length)
+          ? hero.pros.map(p => `<li>• ${esc(p)}</li>`).join('')
+          : '<li>• Добавьте сильные стороны героя в админ-редакторе.</li>';
+        const consHtml = (hero.cons && hero.cons.length)
+          ? hero.cons.map(c => `<li>• ${esc(c)}</li>`).join('')
+          : '<li>• Добавьте ограничения и слабости в админ-редакторе.</li>';
+
+        root.innerHTML = `
+          <header class="hero-header">
+            ${notice}
+            <h1 class="hero-title">${esc(hero.nameRu || hero.nameEn)}</h1>
+            ${hero.nameRu !== hero.nameEn ? `<div class="hero-sub-en">${esc(hero.nameEn)}</div>` : ''}
+            <div class="hero-badges-row">
+              <div class="hero-badge-item">
+                <img src="assets/icons/classes/${esc(hero.class)}.webp" alt="" class="hero-badge-icon">
+                <span class="hero-badge-text">${esc(hero.classRu)}</span>
+              </div>
+              <div class="hero-badge-item">
+                <img src="assets/icons/factions/${esc(hero.faction)}.webp" alt="" class="hero-badge-icon">
+                <span class="hero-badge-text">${esc(hero.factionRu)}</span>
+              </div>
+              <div class="hero-badge-item">
+                <img src="assets/icons/roles/${esc(hero.role)}.webp" alt="" class="hero-badge-icon">
+                <span class="hero-badge-text">${esc(hero.roleRu)}</span>
+              </div>
+            </div>
+          </header>
+
+          <section class="hero-showcase">
+            <div class="portrait-wrap">
+              <div class="portrait-frame-inner">
+                <img src="${esc(hero.cardArt)}" alt="${esc(hero.nameRu || hero.nameEn)}" class="portrait-img">
+                <div class="frame-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 400 340" preserveAspectRatio="none">
+                    <rect x="8" y="8" width="384" height="324" rx="14" fill="none" stroke="rgba(242,207,120,0.65)" stroke-width="1.5"></rect>
+                    <rect x="14" y="14" width="372" height="312" rx="10" fill="none" stroke="rgba(242,207,120,0.22)" stroke-width="0.9"></rect>
+                  </svg>
+                </div>
+                <div class="portrait-caption">
+                  <div class="character-info-title">${esc(hero.nameRu || hero.nameEn)}</div>
+                  <div class="tag-cloud">${tagsHtml}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-summary-panel">
+              <div class="role-banner-card">
+                <div class="role-banner-header">
+                  <div class="char-profile-title">✦ Роль и Стратегическое Назначение</div>
+                  <span class="mini-badge gold">${esc(hero.tierBadge || hero.rarityRu)}</span>
+                </div>
+                <p class="char-profile-desc">${esc(roleText)}</p>
+              </div>
+
+              <div class="metrics-grid">
+                ${metrics.map(m => `
+                  <div class="metric-card">
+                    <div class="metric-val ${m.cls}">${esc(m.val)}</div>
+                    <div class="metric-lbl">${esc(m.lbl)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <div class="section-title-wrap"><h2 class="section-title">Способности и Аналитика</h2></div>
+
+          <div class="content-grid">
+            ${skillsHtml}
+
+            <article class="skill-card span-full">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Вывод</h3>
+                  <div class="quote-label">Оценка Полезности &amp; Рекомендации</div>
+                </div>
+                <span class="card-category-badge">Вердикт</span>
+              </div>
+              ${verdictContent}
+              <div class="verdict-analysis-grid">
+                <div class="verdict-box pro">
+                  <div class="verdict-box-h">✦ Сильные стороны</div>
+                  <ul class="verdict-list">${prosHtml}</ul>
+                </div>
+                <div class="verdict-box con">
+                  <div class="verdict-box-h">✖ Ограничения и слабости</div>
+                  <ul class="verdict-list">${consHtml}</ul>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <footer class="footer">
+            <p>Карточка персонажа <b>${esc(hero.nameRu || hero.nameEn)}</b> • ${esc(hero.factionRu)} ${esc(hero.classRu)} • База Знаний</p>
+            <p style="margin-top: 5px; font-size: 0.78rem; opacity: 0.75;">Приятной игры!</p>
+          </footer>
+        `;
+
+        const inlineEditBtn = document.getElementById('inlineVerdictEditBtn');
+        if (inlineEditBtn) {
+          inlineEditBtn.addEventListener('click', () => window.MIAdmin.openDrawer(hero.slug));
+        }
+      }
+
+      document.getElementById('editHeroBtn').addEventListener('click', () => {
+        window.MIAdmin.openDrawer(slug || 'mazu');
+      });
+
+      window.MIAdmin.onUpdate((updated) => {
+        if (updated && updated.slug === slug) renderHero(updated);
+      });
+
+      (async function boot() {
+        if (!slug) {
+          window.location.replace('./');
+          return;
+        }
+        try {
+          const hero = await window.MIAdmin.fetchHero(slug);
+          renderHero(hero);
+        } catch (err) {
+          root.innerHTML = `<div style="text-align:center;padding:4rem 1rem;"><h2>Герой не найден</h2><p style="margin-top:8px;color:#c2b0cf;">${esc(err.message)}</p><p style="margin-top:16px;"><a class="nav-btn" href="./">Вернуться в колоду</a></p></div>`;
+        }
+      })();
+
+      // Particles
+      (function initParticles() {
+        const canvas = document.getElementById('particles-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        let w = 0, h = 0;
+        const pts = [];
+        function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        function make(randY) {
+          return {
+            x: Math.random() * w,
+            y: randY ? Math.random() * h : h + 10,
+            r: Math.random() * 2 + 0.8,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -(Math.random() * 0.35 + 0.12),
+            alpha: Math.random() * 0.4 + 0.15
+          };
+        }
+        resize();
+        for (let i = 0; i < 36; i++) pts.push(make(true));
+        window.addEventListener('resize', resize);
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -10 || p.x < -10 || p.x > w + 10) { pts[i] = make(false); continue; }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(242, 207, 120, ${p.alpha})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      })();
+    })();
+  </script>
+</body>
+</html>
