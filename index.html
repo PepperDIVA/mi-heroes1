@@ -845,6 +845,10 @@
       color: var(--text-muted);
       font-size: 0.84rem;
     }
+
+    body:not(.mi-admin-visible) .admin-only {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -861,7 +865,7 @@
 
     <div class="nav-right">
       <span class="nav-count-pill" id="navCountPill">Загрузка...</span>
-      <button type="button" class="nav-btn" id="openAdminBtn">✏️ Админка</button>
+      <button type="button" class="nav-btn admin-only" id="openAdminBtn">✏️ Админка</button>
     </div>
   </nav>
 
@@ -928,7 +932,7 @@
 
     <div class="deck-status-bar">
       <div id="deckCounterText">Показано: <b>0</b> персонажей</div>
-      <div>Наведите на карту для просмотра арта и характеристик · ✏️ доступно редактирование</div>
+      <div>Наведите на карту для просмотра арта и характеристик · клик открывает гайд</div>
     </div>
 
     <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
@@ -1142,7 +1146,7 @@
                       <p class="back-teaser">${esc(teaser)}</p>
                       <div class="back-actions">
                         <a class="back-cta" href="${esc(h.guideUrl)}">${ctaText}</a>
-                        <button type="button" class="back-edit-btn" data-edit-slug="${esc(h.slug)}" title="Редактировать тексты">✏️</button>
+                        <button type="button" class="back-edit-btn admin-only" data-edit-slug="${esc(h.slug)}" title="Редактировать тексты">✏️</button>
                       </div>
                     </div>
                   </div>

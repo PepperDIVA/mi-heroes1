@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — Motto Immortal · Колода Героев</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #08060f;
+      --bg-card: rgba(18, 14, 30, 0.9);
+      --gold: #f2cf78;
+      --gold-dim: #b58d3d;
+      --gold-soft: rgba(242, 207, 120, 0.24);
+      --text-main: #f3eee4;
+      --text-muted: #a69dbb;
+      --teal: #5eead4;
+      --crimson: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(242, 207, 120, 0.14), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(124, 58, 237, 0.16), transparent 48%),
+        linear-gradient(160deg, #07050d 0%, #100b1d 55%, #07050c 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 28px;
+      border-bottom: 1px solid rgba(242, 207, 120, 0.16);
+      background: rgba(8, 6, 15, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(242, 207, 120, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-back:hover {
+      transform: translateY(-1px);
+      border-color: rgba(242, 207, 120, 0.65);
+      background: rgba(242, 207, 120, 0.16);
+    }
+
+    .nav-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .portal-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 56px;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid rgba(242, 207, 120, 0.3);
+      border-radius: 22px;
+      padding: 34px 32px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .status-pill.locked {
+      color: var(--gold);
+      background: rgba(242, 207, 120, 0.12);
+      border: 1px solid rgba(242, 207, 120, 0.35);
+    }
+
+    .status-pill.unlocked {
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      line-height: 1.12;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(242, 207, 120, 0.28);
+      background: rgba(10, 8, 18, 0.92);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(242, 207, 120, 0.15);
+    }
+
+    .error-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(242, 207, 120, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(242, 207, 120, 0.65);
+      background: rgba(242, 207, 120, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f2cf78, #c79a3b);
+      color: #161006;
+      border-color: rgba(255, 232, 168, 0.8);
+      box-shadow: 0 10px 26px rgba(242, 207, 120, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ffe08d, #d8ab47);
+      color: #120c04;
+    }
+
+    .btn-danger {
+      border-color: rgba(248, 113, 113, 0.45);
+      color: var(--crimson);
+      background: rgba(127, 29, 29, 0.22);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(185, 28, 28, 0.34);
+      border-color: rgba(252, 165, 165, 0.75);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 207, 120, 0.24), transparent);
+      margin: 24px 0;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .editor-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .editor-row .select {
+      flex: 1 1 250px;
+    }
+
+    .hint-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .hint-box code {
+      color: var(--gold);
+      background: rgba(242, 207, 120, 0.1);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .top-nav { padding: 14px 16px; }
+      .portal-card { padding: 26px 20px; }
+      h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body data-admin-page="1">
+  <header class="top-nav">
+    <a class="nav-back" href="../">← На главную колоду</a>
+    <span class="nav-tag">Motto Immortal · Admin</span>
+  </header>
+
+  <main class="portal-wrap">
+    <section class="portal-card" id="adminPortalCard">
+      <div class="status-pill locked">⏳ Проверка сессии...</div>
+      <h1>Админ-панель</h1>
+      <p class="lead">Подключаемся к серверу редактирования…</p>
+    </section>
+  </main>
+
+  <script src="../admin-bridge.js"></script>
+  <script>
+    (function () {
+      const card = document.getElementById('adminPortalCard');
+      let cachedHeroOptions = null;
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderLogin() {
+        currentAuthedState = false;
+        card.innerHTML = `
+          <div class="status-pill locked">🔒 Вход в админ-панель</div>
+          <h1>Редактор гайдов</h1>
+          <p class="lead">
+            Обычным посетителям кнопки редактирования не видны. Войдите здесь, чтобы включить значки <b>✏️</b> на главной колоде, на страницах Мацзу и Яоцзи и в превью всех героев в этой вкладке браузера.
+          </p>
+          <form id="portalLoginForm">
+            <div class="field">
+              <label for="portalPassInput">Пароль администратора</label>
+              <input type="password" id="portalPassInput" class="input" placeholder="Введите пароль..." autocomplete="current-password" required />
+            </div>
+            <div id="portalError" class="error-box" hidden></div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="portalLoginBtn">🔓 Войти в админку</button>
+              <a href="../" class="btn">← Вернуться на сайт</a>
+            </div>
+          </form>
+          <div class="hint-box">
+            Совет: быстрый вход также работает с любой страницы по параметру <code>?admin=1</code> в адресе.
+          </div>
+        `;
+
+        const form = document.getElementById('portalLoginForm');
+        const passInput = document.getElementById('portalPassInput');
+        const errBox = document.getElementById('portalError');
+        const btn = document.getElementById('portalLoginBtn');
+
+        passInput.focus();
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errBox.hidden = true;
+          btn.disabled = true;
+          btn.textContent = 'Проверка...';
+          try {
+            const ok = await window.MIAdmin.login(passInput.value);
+            if (ok) {
+              window.MIAdmin.showToast('Режим редактирования включён');
+              await renderDashboard();
+            } else {
+              errBox.textContent = 'Неверный пароль';
+              errBox.hidden = false;
+            }
+          } catch (err) {
+            errBox.textContent = err.message || 'Ошибка входа';
+            errBox.hidden = false;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '🔓 Войти в админку';
+          }
+        });
+      }
+
+      async function renderDashboard() {
+        currentAuthedState = true;
+        if (!cachedHeroOptions) {
+          try {
+            const heroes = await window.MIAdmin.fetchHeroes();
+            cachedHeroOptions = [...heroes].sort((a, b) =>
+              (a.nameRu || a.nameEn).localeCompare(b.nameRu || b.nameEn, 'ru')
+            );
+          } catch (_) {
+            cachedHeroOptions = [
+              { slug: 'mazu', nameRu: 'Мацзу', nameEn: 'Mazu', hasGuide: true },
+              { slug: 'yaoji', nameRu: 'Яоцзи', nameEn: 'Yaoji', hasGuide: true }
+            ];
+          }
+        }
+
+        const optsHtml = cachedHeroOptions.map(h =>
+          `<option value="${esc(h.slug)}">${esc(h.nameRu || h.nameEn)} (${esc(h.nameEn)})${h.hasGuide ? ' ★' : ''}</option>`
+        ).join('');
+
+        card.innerHTML = `
+          <div class="status-pill unlocked">🔓 Режим редактирования активен</div>
+          <h1>Управление текстами</h1>
+          <p class="lead">
+            Кнопки редактирования <b>✏️</b> теперь включены на всех страницах сайта в этой вкладке. Вы можете перейти на нужную страницу или открыть редактор прямо здесь.
+          </p>
+
+          <div class="btn-row">
+            <a href="../" class="btn btn-primary">🃏 Открыть колоду с кнопками редактирования →</a>
+          </div>
+
+          <div class="quick-links">
+            <a href="../mazu/" class="btn">🌊 Гайд: Мацзу</a>
+            <a href="../yaoji/" class="btn">🌿 Гайд: Яоцзи</a>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="field">
+            <label for="portalHeroSelect">Быстрый выбор героя для редактирования</label>
+            <div class="editor-row">
+              <select id="portalHeroSelect" class="select">${optsHtml}</select>
+              <button type="button" class="btn" id="portalOpenDrawerBtn">✏️ Редактировать прямо здесь</button>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="portalLogoutBtn">🚪 Выйти и скрыть кнопки редактирования</button>
+          </div>
+        `;
+
+        document.getElementById('portalOpenDrawerBtn').addEventListener('click', () => {
+          const slug = document.getElementById('portalHeroSelect').value;
+          window.MIAdmin.openDrawer(slug);
+        });
+
+        document.getElementById('portalLogoutBtn').addEventListener('click', async () => {
+          await window.MIAdmin.logout();
+          window.MIAdmin.showToast('Вышли из админки');
+          renderLogin();
+        });
+      }
+
+      let currentAuthedState = null;
+
+      window.addEventListener('mi-admin-auth-change', (e) => {
+        const nextAuthed = !!(e.detail && e.detail.isAuthed);
+        if (currentAuthedState === true && nextAuthed === false) {
+          currentAuthedState = false;
+          renderLogin();
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const authed = await window.MIAdmin.checkAuth();
+        currentAuthedState = authed;
+        if (authed) {
+          await renderDashboard();
+        } else {
+          renderLogin();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

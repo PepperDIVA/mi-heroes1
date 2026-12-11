@@ -602,6 +602,10 @@
       }
       .hero-title { color: #111 !important; -webkit-text-fill-color: #111 !important; }
     }
+
+    body:not(.mi-admin-visible) .admin-only {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -621,7 +625,7 @@
     </div>
 
     <div class="nav-actions-right">
-      <button type="button" class="nav-btn" id="editHeroBtn" title="Редактировать тексты">✏️ Редактировать</button>
+      <button type="button" class="nav-btn admin-only" id="editHeroBtn" title="Редактировать тексты">✏️ Редактировать</button>
       <button type="button" class="nav-btn nav-btn-download" onclick="window.print()">Скачать гайд</button>
     </div>
   </nav>
@@ -737,8 +741,8 @@
           `
           : `
             <div class="exact-quote-box">
-              Пока для этого персонажа открыто авто-превью из базы Motto Immortal DB. Вы можете в любой момент добавить сюда авторский вывод, плюсы, минусы и перевод описаний через кнопку редактирования.
-              <div><button type="button" class="inline-edit-cta" id="inlineVerdictEditBtn">✏️ Заполнить гайд в админке</button></div>
+              Для этого персонажа показана карточка-превью из базы Motto Immortal DB — подробный разбор и рекомендации появятся позже.
+              <div><button type="button" class="inline-edit-cta admin-only" id="inlineVerdictEditBtn">✏️ Заполнить гайд в админке</button></div>
             </div>
           `;
 

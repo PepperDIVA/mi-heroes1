@@ -1212,6 +1212,10 @@
         background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent) !important;
       }
     }
+
+    body:not(.mi-admin-visible) .admin-only {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -1239,7 +1243,7 @@
     </div>
 
     <div style="display:flex;align-items:center;gap:10px;">
-      <button type="button" class="nav-btn" id="adminEditBtn" title="Редактировать тексты">✏️</button>
+      <button type="button" class="nav-btn admin-only" id="adminEditBtn" title="Редактировать тексты">✏️</button>
       <button class="nav-btn nav-btn-download" id="downloadGuideBtn" title="Распечатать или сохранить гайд в PDF" onclick="window.print()">
         <span class="nav-btn-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">

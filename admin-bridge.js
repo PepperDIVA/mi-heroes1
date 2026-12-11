@@ -5,7 +5,9 @@
   const IS_LOCAL_API = HOST === 'howlingoracle.cc' || HOST === 'localhost' || HOST === '127.0.0.1';
   const API_BASE = IS_LOCAL_API ? '/mi-heroes/api' : 'https://howlingoracle.cc/mi-heroes/api';
   const TOKEN_KEY = 'mi_admin_token';
-  const IS_SUBPAGE = !!document.querySelector('script[data-hero]');
+  const ADMIN_UI_KEY = 'mi_admin_ui';
+  const IS_ADMIN_PAGE = /(?:^|\/)admin(?:\/|$)/.test(window.location.pathname);
+  const IS_SUBPAGE = !!document.querySelector('script[data-hero]') || IS_ADMIN_PAGE;
   const STATIC_JSON_FALLBACK = IS_SUBPAGE ? '../data/heroes.json' : 'data/heroes.json';
 
   let cachedHeroes = null;
@@ -73,6 +75,45 @@
     } catch (_) {}
   }
 
+  function hasAdminQueryParam() {
+    try {
+      return new URLSearchParams(window.location.search).get('admin') === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setAdminUiFlag(enabled) {
+    try {
+      if (enabled) sessionStorage.setItem(ADMIN_UI_KEY, '1');
+      else sessionStorage.removeItem(ADMIN_UI_KEY);
+    } catch (_) {}
+  }
+
+  function isAdminUiEnabled() {
+    try {
+      if (hasAdminQueryParam()) {
+        setAdminUiFlag(true);
+        return true;
+      }
+      if (sessionStorage.getItem(ADMIN_UI_KEY) === '1') return true;
+    } catch (_) {}
+    return !!getStoredToken();
+  }
+
+  function syncAdminVisibility() {
+    const visible = isAdminUiEnabled();
+    if (document.body) {
+      document.body.classList.toggle('mi-admin-visible', visible);
+    }
+    try {
+      window.dispatchEvent(new CustomEvent('mi-admin-auth-change', {
+        detail: { isAuthed, isAdminUiVisible: visible }
+      }));
+    } catch (_) {}
+    return visible;
+  }
+
   async function apiJson(url, opts) {
     const o = Object.assign({}, opts || {});
     const headers = Object.assign({}, o.headers || {});
@@ -111,6 +152,8 @@
     });
     isAuthed = !!data.authenticated;
     if (data.token) setStoredToken(data.token);
+    if (isAuthed) setAdminUiFlag(true);
+    syncAdminVisibility();
     return isAuthed;
   }
 
@@ -121,7 +164,9 @@
       // ignore
     }
     setStoredToken('');
+    setAdminUiFlag(false);
     isAuthed = false;
+    syncAdminVisibility();
   }
 
   function mergeEditedFields(localHero, remoteHero) {
@@ -632,7 +677,11 @@
     document.getElementById('miLogoutBtn').addEventListener('click', async () => {
       await logout();
       showToast('Вышли из админки');
-      renderDrawerContent(activeSlug);
+      if (document.body && !document.body.hasAttribute('data-admin-page')) {
+        closeDrawer();
+      } else {
+        renderDrawerContent(activeSlug);
+      }
     });
   }
 
@@ -650,6 +699,8 @@
     checkAuth,
     login,
     logout,
+    isAdminUiEnabled,
+    syncAdminVisibility,
     fetchHeroes,
     fetchHero,
     saveHero,
@@ -662,21 +713,39 @@
     showToast
   };
 
-  // Auto-wire static hero guide pages (/mazu/ and /yaoji/)
+  syncAdminVisibility();
+
+  // Auto-wire static hero guide pages (/mazu/ and /yaoji/) and ?admin=1 shortcut
   const scriptEl = document.currentScript || document.querySelector('script[data-hero]');
   const staticHeroSlug = scriptEl && scriptEl.getAttribute('data-hero');
-  if (staticHeroSlug) {
-    document.addEventListener('DOMContentLoaded', async () => {
+
+  function onDomReady() {
+    syncAdminVisibility();
+    if (staticHeroSlug) {
       const editBtn = document.getElementById('adminEditBtn');
       if (editBtn) {
         editBtn.addEventListener('click', () => openDrawer(staticHeroSlug));
       }
-      try {
-        const hero = await fetchHero(staticHeroSlug);
-        applyStaticDomOverrides(hero);
-      } catch (_) {
-        // ignore offline
+      fetchHero(staticHeroSlug)
+        .then(hero => applyStaticDomOverrides(hero))
+        .catch(() => {});
+    }
+    if (hasAdminQueryParam() && !IS_ADMIN_PAGE) {
+      let targetSlug = staticHeroSlug;
+      if (!targetSlug) {
+        try {
+          targetSlug = new URLSearchParams(window.location.search).get('id') || 'mazu';
+        } catch (_) {
+          targetSlug = 'mazu';
+        }
       }
-    });
+      openDrawer(targetSlug);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onDomReady);
+  } else {
+    onDomReady();
   }
 })();
