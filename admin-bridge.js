@@ -24,6 +24,13 @@
       .replace(/"/g, '&quot;');
   }
 
+  function formatRichInline(str) {
+    return escapeHtml(str).replace(
+      /&lt;(\/?(?:b|strong|i|em)|br\s*\/?)&gt;/gi,
+      (_, tag) => `<${tag.toLowerCase()}>`
+    );
+  }
+
   function showToast(msg, isError) {
     let el = document.getElementById('mi-admin-toast');
     if (!el) {
@@ -278,19 +285,26 @@
         el.textContent = val;
       });
     };
+    const setRichHtml = (attr, val) => {
+      if (typeof val !== 'string' || !val.trim()) return;
+      const html = formatRichInline(val);
+      document.querySelectorAll(`[data-edit="${attr}"]`).forEach(el => {
+        el.innerHTML = html;
+      });
+    };
 
     setText('nameRu', hero.nameRu);
     setText('tierBadge', hero.tierBadge);
-    setText('roleSummary', hero.roleSummary);
+    setRichHtml('roleSummary', hero.roleSummary);
 
     if (hero.skillTexts) {
-      ['skill1', 'skill2', 'skill3', 'ult'].forEach(k => setText(k, hero.skillTexts[k]));
+      ['skill1', 'skill2', 'skill3', 'ult'].forEach(k => setRichHtml(k, hero.skillTexts[k]));
       if (typeof hero.skillTexts.relic === 'string' && hero.skillTexts.relic.trim()) {
         const relicWrap = document.querySelector('[data-edit="relic"]');
         if (relicWrap) {
           const parts = hero.skillTexts.relic.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
           relicWrap.innerHTML = parts
-            .map(p => `<div class="relic-paragraph-item">${escapeHtml(p)}</div>`)
+            .map(p => `<div class="relic-paragraph-item">${formatRichInline(p)}</div>`)
             .join('');
         }
       }
@@ -299,12 +313,12 @@
     if (typeof hero.verdictLead === 'string' || typeof hero.verdictBody === 'string') {
       const verdictBox = document.querySelector('[data-edit="verdict"]');
       if (verdictBox) {
-        const lead = hero.verdictLead ? `<p class="verdict-lead">${escapeHtml(hero.verdictLead)}</p>` : '';
+        const lead = hero.verdictLead ? `<p class="verdict-lead">${formatRichInline(hero.verdictLead)}</p>` : '';
         const paras = (hero.verdictBody || '')
           .split(/\n\s*\n/)
           .map(s => s.trim())
           .filter(Boolean)
-          .map(p => `<p>${escapeHtml(p)}</p>`)
+          .map(p => `<p>${formatRichInline(p)}</p>`)
           .join('');
         if (lead || paras) verdictBox.innerHTML = lead + paras;
       }
@@ -313,13 +327,13 @@
     if (Array.isArray(hero.pros) && hero.pros.length) {
       const prosList = document.querySelector('[data-edit="pros"]');
       if (prosList) {
-        prosList.innerHTML = hero.pros.map(item => `<li>• ${escapeHtml(item)}</li>`).join('');
+        prosList.innerHTML = hero.pros.map(item => `<li>• ${formatRichInline(item)}</li>`).join('');
       }
     }
     if (Array.isArray(hero.cons) && hero.cons.length) {
       const consList = document.querySelector('[data-edit="cons"]');
       if (consList) {
-        consList.innerHTML = hero.cons.map(item => `<li>• ${escapeHtml(item)}</li>`).join('');
+        consList.innerHTML = hero.cons.map(item => `<li>• ${formatRichInline(item)}</li>`).join('');
       }
     }
   }
@@ -709,6 +723,7 @@
     closeDrawer,
     onUpdate,
     getSkillText,
+    formatRichInline,
     applyStaticDomOverrides,
     showToast
   };

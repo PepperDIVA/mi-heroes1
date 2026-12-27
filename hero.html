@@ -651,6 +651,13 @@
           .replace(/"/g, '&quot;');
       }
 
+      function rich(s) {
+        if (window.MIAdmin && typeof window.MIAdmin.formatRichInline === 'function') {
+          return window.MIAdmin.formatRichInline(s);
+        }
+        return esc(s).replace(/&lt;(\/?(?:b|strong|i|em)|br\s*\/?)&gt;/gi, (_, tag) => `<${tag.toLowerCase()}>`);
+      }
+
       const SLOT_MAP = [
         { dbSlot: 'skill_2', editKey: 'skill1', title: 'Скил 1', badge: 'Активный / Пассивный' },
         { dbSlot: 'skill_3', editKey: 'skill2', title: 'Скил 2', badge: 'Навык / Аура' },
@@ -723,7 +730,7 @@
                     </div>
                     <span class="card-category-badge">${esc(cfg.badge)}</span>
                   </div>
-                  <div class="exact-quote-box">${esc(textToShow)}</div>
+                  <div class="exact-quote-box">${rich(textToShow)}</div>
                   ${upgradesHtml}
                 </div>
               </div>
@@ -735,8 +742,8 @@
         const verdictContent = hasVerdict
           ? `
             <div class="exact-quote-box">
-              ${hero.verdictLead ? `<div style="color:var(--gold-bright);font-weight:700;margin-bottom:8px;">${esc(hero.verdictLead)}</div>` : ''}
-              <div>${esc(hero.verdictBody || '')}</div>
+              ${hero.verdictLead ? `<div style="color:var(--gold-bright);font-weight:700;margin-bottom:8px;">${rich(hero.verdictLead)}</div>` : ''}
+              <div>${rich(hero.verdictBody || '')}</div>
             </div>
           `
           : `
@@ -747,10 +754,10 @@
           `;
 
         const prosHtml = (hero.pros && hero.pros.length)
-          ? hero.pros.map(p => `<li>• ${esc(p)}</li>`).join('')
+          ? hero.pros.map(p => `<li>• ${rich(p)}</li>`).join('')
           : '<li>• Добавьте сильные стороны героя в админ-редакторе.</li>';
         const consHtml = (hero.cons && hero.cons.length)
-          ? hero.cons.map(c => `<li>• ${esc(c)}</li>`).join('')
+          ? hero.cons.map(c => `<li>• ${rich(c)}</li>`).join('')
           : '<li>• Добавьте ограничения и слабости в админ-редакторе.</li>';
 
         root.innerHTML = `
@@ -797,7 +804,7 @@
                   <div class="char-profile-title">✦ Роль и Стратегическое Назначение</div>
                   <span class="mini-badge gold">${esc(hero.tierBadge || hero.rarityRu)}</span>
                 </div>
-                <p class="char-profile-desc">${esc(roleText)}</p>
+                <p class="char-profile-desc">${rich(roleText)}</p>
               </div>
 
               <div class="metrics-grid">
