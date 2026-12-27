@@ -3,7 +3,8 @@
 
   const HOST = window.location.hostname;
   const IS_LOCAL_API = HOST === 'howlingoracle.cc' || HOST === 'localhost' || HOST === '127.0.0.1';
-  const API_BASE = IS_LOCAL_API ? '/mi-heroes/api' : 'https://howlingoracle.cc/mi-heroes/api';
+  const API_ENABLED = IS_LOCAL_API;
+  const API_BASE = '/mi-heroes/api';
   const TOKEN_KEY = 'mi_admin_token';
   const ADMIN_UI_KEY = 'mi_admin_ui';
   const IS_ADMIN_PAGE = /(?:^|\/)admin(?:\/|$)/.test(window.location.pathname);
@@ -141,6 +142,10 @@
   }
 
   async function checkAuth() {
+    if (!API_ENABLED) {
+      isAuthed = false;
+      return false;
+    }
     try {
       const data = await apiJson(`${API_BASE}/auth/me`);
       isAuthed = !!data.authenticated;
@@ -206,19 +211,21 @@
       // ignore
     }
 
-    try {
-      const data = await apiJson(`${API_BASE}/heroes`);
-      if (Array.isArray(data.heroes)) {
-        if (!baseList.length) {
-          cachedHeroes = data.heroes;
+    if (API_ENABLED) {
+      try {
+        const data = await apiJson(`${API_BASE}/heroes`);
+        if (Array.isArray(data.heroes)) {
+          if (!baseList.length) {
+            cachedHeroes = data.heroes;
+            return cachedHeroes;
+          }
+          const remoteMap = new Map(data.heroes.map(h => [h.slug, h]));
+          cachedHeroes = baseList.map(localHero => mergeEditedFields(localHero, remoteMap.get(localHero.slug)));
           return cachedHeroes;
         }
-        const remoteMap = new Map(data.heroes.map(h => [h.slug, h]));
-        cachedHeroes = baseList.map(localHero => mergeEditedFields(localHero, remoteMap.get(localHero.slug)));
-        return cachedHeroes;
+      } catch (_) {
+        // fallback to local static JSON when offline
       }
-    } catch (_) {
-      // fallback to local static JSON when offline
     }
 
     if (!baseList.length) throw new Error('Не удалось загрузить каталог героев');
@@ -741,9 +748,11 @@
       if (editBtn) {
         editBtn.addEventListener('click', () => openDrawer(staticHeroSlug));
       }
-      fetchHero(staticHeroSlug)
-        .then(hero => applyStaticDomOverrides(hero))
-        .catch(() => {});
+      if (API_ENABLED) {
+        fetchHero(staticHeroSlug)
+          .then(hero => applyStaticDomOverrides(hero))
+          .catch(() => {});
+      }
     }
     if (hasAdminQueryParam() && !IS_ADMIN_PAGE) {
       let targetSlug = staticHeroSlug;
